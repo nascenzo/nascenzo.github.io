@@ -3750,6 +3750,119 @@ html body .laptop-screen .screen-btn-dark:hover,html body .laptop-screen .screen
 @media (prefers-reduced-motion:reduce){.na-kpi-track{transition:none}}
 
 </style>
+
+  <style id="na-first-screen-responsive-fix">
+    /* Correctifs ciblés pour la première page intégrée : tablette et mobile */
+    @media (max-width: 1020px) {
+      .first-page-stage .laptop-mockup,
+      .first-page-stage .laptop-bezel,
+      .first-page-stage .laptop-screen {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .first-page-stage .screen-body {
+        min-width: 0;
+      }
+
+      .first-page-stage .screen-body > * {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .first-page-stage .screen-above-image-banner {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        text-align: center;
+        align-self: stretch;
+        justify-self: stretch;
+      }
+
+      .first-page-stage .screen-headline {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        text-align: center;
+      }
+
+      .first-page-stage .screen-body > div,
+      .first-page-stage .screen-body > details {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .first-page-stage .screen-lead {
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+
+      .first-page-stage .screen-panel-dark {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .first-page-stage .container {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .first-page-stage .laptop-mockup {
+        margin: 0;
+      }
+
+      .first-page-stage .screen-topbar {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .first-page-stage .screen-brand {
+        min-width: 0;
+        max-width: calc(100% - 58px);
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+
+      .first-page-stage .screen-above-image-banner {
+        font-size: clamp(.72rem, 3.2vw, .84rem) !important;
+        line-height: 1.4 !important;
+        padding: 9px 10px !important;
+      }
+
+      .first-page-stage .screen-headline {
+        font-size: clamp(1.12rem, 5vw, 1.4rem) !important;
+        line-height: 1.2 !important;
+      }
+
+      .first-page-stage .screen-photo-card {
+        flex: 0 1 auto;
+      }
+
+      .first-page-stage .screen-actions {
+        width: 100%;
+      }
+
+      .first-page-stage .screen-actions > a {
+        min-width: 0;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+
 </head>
 <body>
 
