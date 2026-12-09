@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicola Ascenzo - Chargé d'études MOA (Strasbourg)</title>
+  <meta name="description" content="23 ans en MOA assurance à Strasbourg. Cadrage métier, données (FVA, SRA), parcours digitaux et recette." />
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Nicola Ascenzo - Chargé d'études MOA" />
+  <link rel="canonical" href="https://nascenzo.github.io/" />
+  <meta property="og:url" content="https://nascenzo.github.io/" />
+  <meta property="og:title" content="Nicola Ascenzo - Chargé d'études MOA (Strasbourg)" />
+  <meta property="og:description" content="23 ans en MOA assurance à Strasbourg. Cadrage métier, données (FVA, SRA), parcours digitaux et recette." />
+  <meta property="og:image" content="https://nascenzo.github.io/og-nicola-ascenzo.png" />
+  <meta property="og:image:width" content="630" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nicola Ascenzo - Chargé d'études MOA a Strasbourg" />
+
+  <!-- Apercu carte de partage -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nicola Ascenzo - Chargé d'études MOA (Strasbourg)" />
+  <meta name="twitter:description" content="23 ans en MOA assurance à Strasbourg. Cadrage métier, données (FVA, SRA), parcours digitaux et recette." />
+  <meta name="twitter:image" content="https://nascenzo.github.io/og-nicola-ascenzo.png" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 145%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       BARRE DE NAVIGATION STICKY
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-studio {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: transparent;
+      color: inherit;
+      border: 1px solid rgba(13, 20, 42, 0.25);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-studio:hover {
+      background: rgba(13, 20, 42, 0.06);
+      border-color: rgba(13, 20, 42, 0.5);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cta:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       EN-TÊTE / HERO
+       ========================================================================== */
+    #top {
+      scroll-margin-top: 84px;
+    }
+
+    .hero {
+      background: var(--bg-hero);
+      color: #ffffff;
+      padding: 52px 0 46px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #bfdbfe;
+      margin: 0 0 16px;
+    }
+
+    .hero-summary {
+      margin: 0 0 24px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .btn-primary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-title {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: #1e3a8a;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .hero-card-note {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       SECTIONS & CARTES
+       ========================================================================== */
+    main {
+      padding: 36px 0 64px;
+    }
+
+    section.section-block {
+      margin-bottom: 28px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      scroll-margin-top: 84px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       POSITIONNEMENT & POINTS FORTS
+       ========================================================================== */
+    .positioning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       EXPÉRIENCES & FILTRES
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .exp-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      background: #ffffff;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .exp-item + .exp-item {
+      margin-top: 16px;
+    }
+
+    .exp-item:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-item[hidden] {
+      display: none;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .exp-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .exp-company {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .exp-period {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+    }
+
+    .exp-list li {
+      margin-bottom: 7px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* ==========================================================================
+       PROJETS / RÉALISATIONS CLÉS (ACCORDÉONS)
+       ========================================================================== */
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .project-card + .project-card {
+      margin-top: 14px;
+    }
+
+    .project-summary-bar {
+      padding: 18px 20px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      margin: 0 0 4px;
+      font-size: 1.06rem;
+    }
+
+    .project-summary-bar > div {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .project-summary-bar .accordion-btn {
+      flex: 0 0 auto;
+    }
+
+    .project-brief {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .accordion-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .accordion-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .project-details {
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.92rem;
+    }
+
+    .project-details[hidden] {
+      display: none;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .detail-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .detail-box p,
+    .detail-box ul {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .detail-box ul {
+      padding-left: 16px;
+    }
+
+    .detail-box li {
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       GLOSSAIRE / REPÈRES RAPIDES (SIGLES)
+       ========================================================================== */
+    details.glossary-box {
+      margin-top: 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      padding: 14px 18px;
+    }
+
+    details.glossary-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.glossary-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.glossary-box summary::after {
+      content: "▾";
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    details.glossary-box[open] summary::after {
+      content: "▴";
+    }
+
+    details.glossary-box ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 0.91rem;
+    }
+
+    details.glossary-box li {
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       COMPÉTENCES & PÉRIMÈTRE (TRANSPARENCE MÉTIER)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .skill-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .skill-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    .skill-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .skill-box li {
+      margin-bottom: 6px;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .scope-note {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+
+    .scope-note strong {
+      color: var(--warning);
+    }
+
+    /* ==========================================================================
+       FORMATION & RECHERCHE
+       ========================================================================== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--bg-subtle);
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .info-list li {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-list li.is-block {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .info-list li.is-block .info-val {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .scope-text p {
+      margin: 0 0 8px;
+    }
+
+    .scope-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scope-text ul {
+      margin: 4px 0 10px;
+      padding-left: 18px;
+    }
+
+    .scope-text ul li {
+      border-bottom: none;
+      padding: 2px 0;
+      display: list-item;
+    }
+
+    /* ==========================================================================
+       CONTACT & GÉNÉRATEUR DE MESSAGE
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-tile {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+    }
+
+    .contact-tile-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .contact-tile-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 3px;
+    }
+
+    .form-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    textarea.form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    /* ==========================================================================
+       PIED DE PAGE & PRINT
+       ========================================================================== */
+    footer {
+      background: var(--text-main);
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .positioning-grid,
+      .details-grid,
+      .skills-grid,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    /* ==========================================================================
+       SIGLES : INFO-BULLES DE DÉFINITION
+       ========================================================================== */
+    abbr.sigle {
+      text-decoration: underline dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      cursor: help;
+    }
+
+    #sigleTip {
+      position: fixed;
+      z-index: 1000;
+      display: none;
+      max-width: 300px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0b1220;
+      color: #e2e8f0;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    .sigle-tip-code {
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .sigle-tip-name {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      #sigleTip {
+        display: none !important;
+      }
+
+      abbr.sigle {
+        text-decoration: none;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .navbar,
+      .hero-actions,
+      .toolbar,
+      .accordion-btn,
+      .form-box,
+      footer .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: var(--text-main);
+      }
+
+      .hero {
+        background: var(--bg-hero);
+        color: #ffffff;
+        padding: 24px 0;
+      }
+
+      .card,
+      .exp-item,
+      .project-card,
+      .skill-box,
+      .info-card,
+      details.glossary-box {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .project-details {
+        display: block !important;
+      }
+
+      details.glossary-box > :not(summary) {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">NA</span>
+        <span>Nicola Ascenzo</span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#header-profil" class="nav-link">Profil</a>
+        <a href="#header-exp" class="nav-link">Expériences</a>
+        <a href="#header-real" class="nav-link">Réalisations</a>
+        <a href="#header-comp" class="nav-link">Compétences</a>
+        <a href="#header-form" class="nav-link">Critères de recherche & Formation</a>
+        <a href="studio.html?vue=approche" class="nav-studio">Mode Studio →</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="availability-pill">
+          <span class="availability-dot" aria-hidden="true"></span>
+          Disponible - Poste salarié
+        </div>
+
+        <h1>Nicola Ascenzo</h1>
+        <p class="hero-role">Chargé d'études MOA | Pilotage de projets, Fiabilisation des données & Transformation digitale</p>
+
+        <p class="hero-summary">
+          De l'analyse fonctionnelle et du cadrage des besoins jusqu'à la recette et la mise en production,
+		  je sécurise la fiabilité des données et la conformité opérationnelle sur des parcours web, mobiles et intranet.
+		  Référent fonctionnel FVA et SRA.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Proposer un poste ou un échange</a>
+          <button type="button" class="btn btn-secondary" id="printCvBtn">Imprimer / Enregistrer en PDF</button>
+        </div>
+
+        <div class="hero-meta">
+          <span><strong>Zone :</strong> Strasbourg & alentours (rayon ~10 km)</span>
+		      </div>
+	    <div class="hero-meta">
+          <span><strong>Modalités :</strong> CDI / Mission</span>
+             </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Repères clés">
+        <p class="hero-card-title">Repères d'expérience</p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-value">23 ans</div>
+            <div class="kpi-label">Chargé d'études MOA côté métier</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">30 ans</div>
+            <div class="kpi-label">Secteur assurance : production, au contact de tous les métiers</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">2 M</div>
+            <div class="kpi-label">Véhicules suivis (FVA & SRA)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">3 étapes</div>
+            <div class="kpi-label">Parcours Vélo / VAE du devis à la souscription (app et web) · + 800 marques référencées</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">-30 %</div>
+            <div class="kpi-label">d'appels téléphoniques sur les accords Haut de gamme</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value">95 %</div>
+            <div class="kpi-label">de fiabilité sur le parc véhicules</div>
+          </div>
+        </div>
+        <p class="hero-card-note">
+          Approche pragmatique, orientée qualité de service, clarté des spécifications fonctionnelles et fiabilité des données en production.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Section 1 : Positionnement -->
+    <section id="profil" class="section-block card" aria-labelledby="title-profil">
+      <div id="header-profil" class="section-header">
+        <div>
+          <span class="section-kicker">Positionnement métier</span>
+          <h2 id="title-profil" class="section-title">Le lien entre les métiers, les données et le SI</h2>
+        </div>
+        <p class="section-subtitle">Analyse fonctionnelle, structuration des règles de gestion et sécurisation des livraisons</p>
+      </div>
+
+      <div class="positioning-grid">
+        <article class="pillar-card">
+          <h3>Cadrage & Analyse fonctionnelle</h3>
+          <p>
+            Traduction des besoins des métiers (production, sinistres, finances, marketing, réseaux) et des évolutions réglementaires en règles de gestion claires
+            et en spécifications exploitables par le SI et la recette. Exemple : parcours Vélo / VAE en 3 étapes, du devis à la souscription.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Données & conformité</h3>
+          <p>
+            Référent fonctionnel FVA et SRA : suivi de 2 millions de véhicules et détection d'environ 20 000 anomalies.
+			</p>
+			<p>
+            Audit d'environ 100 profils utilisateurs selon les exigences RGPD / ACPR.
+			</p>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pilotage & Recette multi-canaux</h3>
+          <p>
+            Coordination des phases de tests et de recette fonctionnelle (HP Quality Center / HP ALM) sur les canaux
+            intranet, web et mobile (iOS / Android), jusqu'au déploiement et au suivi post-mise en production.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2 : Expériences professionnelles -->
+    <section id="experiences" class="section-block card" aria-labelledby="title-exp">
+      <div id="header-exp" class="section-header">
+        <div>
+          <span class="section-kicker">Parcours professionnel</span>
+          <h2 id="title-exp" class="section-title">Expériences en assurance & Maîtrise d'Ouvrage</h2>
+        </div>
+        <p class="section-subtitle">Trente ans en assurance, de la gestion terrain à la maîtrise d'ouvrage</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filtrer les expériences">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="filter-btn" data-filter="moa" aria-pressed="false">MOA / Pilotage</button>
+          <button type="button" class="filter-btn" data-filter="donnees" aria-pressed="false">Données &amp; Conformité</button>
+          <button type="button" class="filter-btn" data-filter="metier" aria-pressed="false">Métier &amp; Gestion</button>
+        </div>
+      </div>
+
+      <!-- Expérience 2026 -->
+      <article class="exp-item" data-categories="moa">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-title">Étude de faisabilité entrepreneuriale - ZenPaie</h3>
+            <div class="exp-company">Projet ZenPaie - Strasbourg</div>
+          </div>
+          <span class="exp-period">2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Analyse du besoin, cadrage fonctionnel et étude de faisabilité d'une solution de rapprochement financier destinée aux commerces de proximité.</li>
+          <li>À l'issue de l'étude, je recherche aujourd'hui un poste salarié en MOA / AMOA.</li>
+        </ul>
+      </article>
+
+      <!-- Expérience 1 -->
+      <article class="exp-item" data-categories="moa donnees">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-title">Chargé d'études MOA - Pilotage de projets, Données & Transformation digitale</h3>
+            <div class="exp-company">Assurances du Crédit Mutuel (ACM) - Strasbourg</div>
+          </div>
+          <span class="exp-period">D'oct. 2002 - déc. 2025 (23 ans en MOA)</span>
+        </div>
+
+        <ul class="exp-list">
+          <li>
+            <strong>Pilotage de projets &amp; coordination fonctionnelle :</strong> cadrage des besoins, priorisation des demandes, analyse des impacts fonctionnels et des contraintes techniques, rédaction de cahiers des charges et spécifications transverses, aide à la décision et arbitrage entre parties prenantes, coordination des différentes entités et fonctions du Groupe (équipes métier, SI, éditique, marketing, juridique, actuariat, réseau, financier/recouvrement, matériel…), suivi des actions et production de synthèses de pilotage.
+          </li>
+          <li>
+            <strong>Parcours digitaux B2C / B2B (France et international : Espagne, Italie, Belgique) :</strong> cadrage fonctionnel et échanges avec les interlocuteurs métier des différents pays ; coordination avec les équipes SI du Siège, responsables des développements. Conception et évolution de parcours intranet, web et mobile, dont l'offre <em>Vélo / VAE</em> : parcours en 3 étapes, référentiel de plus de 800 marques, calcul automatique de la date d'effet, signature électronique et éditique.
+          </li>
+          <li>
+            <strong>Gestion des incidents et anomalies :</strong> qualification des rejets et dysfonctionnements, analyse de leur origine, suivi des corrections, formalisation de procédures et accompagnement des équipes dans leur traitement.
+          </li>
+          <li>
+            <strong>Données, référentiels &amp; conformité :</strong> référent fonctionnel FVA et SRA. Suivi d'un parc de 2 millions de véhicules et détection d'environ 20 000 anomalies par an avec 95 % de précision. Pour le SRA, suivi des classifications des véhicules et des tables tarifaires associées, contrôle de leur cohérence et de leur mise à jour dans les référentiels utilisés pour la gestion automobile. Prévention des pertes d'historique et de traçabilité, mises à jour automatisées sans impact client et conduite du contrôle annuel des habilitations (revue des profils et des droits d'accès, traitement des écarts) selon les règles internes et les exigences RGPD / ACPR.
+          </li>
+          <li>
+            <strong>Éditique &amp; conformité documentaire :</strong> référent de l'outil éditique sur trois réseaux ; gestion et évolution des documents HTML, courriers, relevés, attestations réglementaires et supports commerciaux. Déclinaison des évolutions réglementaires dans les documents et parcours : actualisation des DDAC, CP/CG et devis, ajout ou adaptation des libellés et mentions obligatoires, en lien avec les équipes métier et juridiques. Gestion de documents bilingues FR/EN pour des usages internationaux et portuaires. Intégration de mentions spécifiques, comme le Triman, sur les supports concernés.
+          </li>
+          <li>
+            <strong>Recette &amp; gouvernance qualité :</strong> préparation et pilotage de recettes fonctionnelles sous HP Quality Center / HP ALM, suivi des anomalies, contrôles des éditions réglementaires, matrices de responsabilités et diffusion des règles et écarts aux équipes.
+          </li>
+          <li>
+            <strong>Accords Haut de gamme :</strong> analyse des sollicitations des gestionnaires, identification d'une incohérence entre seuils de classes et correction de la règle de gestion, permettant de réduire d'environ 30 % les appels téléphoniques.
+          </li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag">MOA / AMOA</span>
+          <span class="tag">Référent fonctionnel FVA</span>
+          <span class="tag">Référent fonctionnel SRA</span>
+          <span class="tag">Référent fonctionnel habilitation</span>
+          <span class="tag">Parcours Intranet, Web & Mobile</span>
+          <span class="tag">HP Quality Center / ALM</span>
+          <span class="tag">Conformité & Audit accès</span>
+        </div>
+      </article>
+
+      <!-- Expérience 2 -->
+      <article class="exp-item" data-categories="moa metier">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-title">Détachement Webmaster - Gestion documentaire & espaces intranet</h3>
+            <div class="exp-company">Crédit Mutuel - Strasbourg</div>
+          </div>
+          <span class="exp-period">De jan. 2002 à sept. 2002</span>
+        </div>
+
+        <ul class="exp-list">
+          <li>
+            Administration et mise à jour de contenus documentaires et d'espaces intranet destinés aux réseaux et clients.
+          </li>
+          <li>
+            Utilisation des environnements et outils internes de publication et de consultation : 3270 et Internet.
+          </li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag tag-neutral">Intranet & Documentation</span>
+          <span class="tag tag-neutral">3270</span>
+          <span class="tag tag-neutral">Internet</span>
+        </div>
+      </article>
+
+      <!-- Expérience 3 -->
+      <article class="exp-item" data-categories="metier gestion">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-title">Gestion - Automobile et Santé</h3>
+            <div class="exp-company">Assurances du Crédit Mutuel - Strasbourg & Laval</div>
+          </div>
+          <span class="exp-period">De 1996 à 2001</span>
+        </div>
+
+        <ul class="exp-list">
+          <li>
+            Traitement quotidien des contrats et dossiers de sinistres en assurance automobile et santé.
+          </li>
+          <li>
+            Acquisition d'une connaissance concrète des processus de gestion, des irritants terrain et des attentes des conseillers et assurés avant le passage en MOA.
+          </li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag tag-neutral">Assurance Auto Production</span>
+          <span class="tag tag-neutral">Assurance Santé Production & Sinistres</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3 : Réalisations clés -->
+    <section id="realisations" class="section-block card" aria-labelledby="title-real">
+      <div id="header-real" class="section-header" style="scroll-margin-top: 84px;">
+        <div>
+          <span class="section-kicker">Études de cas</span>
+          <h2 id="title-real" class="section-title">Réalisations marquantes</h2>
+        </div>
+        <p class="section-subtitle">Dépliez chaque carte pour consulter le contexte, l'action menée et les résultats</p>
+      </div>
+
+      <!-- Projet 1 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">1. Fiabilisation du Fichier des Véhicules Assurés (FVA) & contrôle VIN</h3>
+            <p class="project-brief">Suivi de 2 millions de véhicules et détection d'environ 20 000 anomalies par an.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-1">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-1" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Garantir la cohérence et l'exhaustivité des données véhicules transmises au FVA sur un portefeuille de 2 millions de véhicules.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Structuration d'une base de suivi interne dédiée.</li>
+                <li>Contrôles basés sur la composition des numéros VIN (WMI, VDS, VIS).</li>
+                <li>Analyse des écarts et coordination des corrections.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Détection et traitement d'environ 20 000 anomalies, renforçant la fiabilité réglementaire et métier des données.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 2 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">2. Parcours digital d'assurance Vélo / VAE (Intranet, Web & Mobile)</h3>
+            <p class="project-brief">Parcours en 3 étapes du devis à la souscription, référentiel de + 800 marques, date d'effet automatique, signature électronique et éditique.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-2">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-2" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Proposer un parcours de souscription fluide et conforme sur l'ensemble des canaux (intranet, web, iOS et Android).</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Conception d'un parcours en 3 étapes, du devis à la souscription, sur app et web.</li>
+                <li>Cadrage d'une liste dans une combo box à saisie intuitive pour structurer + 800 marques de vélos.</li>
+                <li>Règles de calcul automatique de la date d'effet.</li>
+                <li>Analyse, à la demande du métier, du niveau d'antivol ouvrant droit à la garantie vol : comparatif d'offres et document de recommandation (critères retenus : ABUS sécurité 10 ou supérieur, ART catégorie 2 ou supérieure, FUB 2 roues ou supérieur, Sold Secure Silver ou Gold, SRA).</li>
+                <li>Intégration de la signature électronique et des documents (DDAC, IPID, CP/CG, Triman, fiches d'information).</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Parcours homogène et simplifié de plus de 30 %, réduction des saisies manuelles et conformité documentaire assurée dès la souscription. Garantie vol accordée aux vélos protégés par un antivol conforme aux critères : l'intervention en cas de vol se justifie par le dispositif de sécurisation utilisé.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 3 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">3. Référent fonctionnel SRA</h3>
+            <p class="project-brief">Suivi des classifications Sécurité et Réparation Automobiles et des tables tarifaires associées.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-3">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-3" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Garantir l'exactitude et la mise à jour des classifications véhicules et référentiels SRA utilisés pour la tarification et la gestion automobile.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Suivi des classifications véhicules SRA et de leur mise à jour dans les référentiels.</li>
+                <li>Suivi des tables tarifaires associées à ces classifications.</li>
+                <li>Appui aux équipes métier sur l'utilisation de ces données pour la tarification et la gestion automobile.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Cohérence des données de classification véhicules et fiabilité de la tarification associée.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 4 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">4. Référent fonctionnel habilitation &amp; conformité opérationnelle</h3>
+            <p class="project-brief">Suivi et audit d'environ 100 profils utilisateurs et déclinaison opérationnelle des règles de conformité.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-4">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-4" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Assurer la maîtrise et la conformité des périmètres d'accès applicatifs sur environ 100 profils utilisateurs et la mise en œuvre opérationnelle des règles.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Déclinaison opérationnelle des règles issues du pôle juridique.</li>
+                <li>Pilotage du contrôle annuel des habilitations : revue périodique des droits d'accès, vérification de la validité des titres et rôles, analyse des écarts et suivi de la mise en conformité des environ 100 profils utilisateurs (création technique des droits assurée par l'équipe dédiée).</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Revue périodique structurée des droits d'accès, traitement des écarts et conformité aux règles internes et exigences RGPD / ACPR.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 5 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">5. Recette sous HP Quality Center / ALM</h3>
+            <p class="project-brief">Préparation des scénarios de tests, suivi des anomalies et validation métier avant mise en production.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-5">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-5" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Sécuriser les évolutions et mises en production sur les parcours intranet, web et mobile en validant la conformité métier.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Définition et exécution des scénarios de recette fonctionnelle sous HP Quality Center / HP ALM.</li>
+                <li>Qualification, suivi et rejeu des anomalies avec les équipes concernées.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Validation métier structurée avant mise en production et suivi des anomalies jusqu'à leur correction.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 6 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">6. Documentation technique & guides opérationnels</h3>
+            <p class="project-brief">Véhicules soumis à immatriculation en France et résolution des anomalies d'édition selon le message d'erreur.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-6">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-6" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte & Enjeu</h4>
+              <p>Fiabiliser les règles métier liées aux véhicules immatriculés en France et sécuriser la sortie des courriers / éditions en cas de rejet.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Rédaction d'une documentation de référence sur les véhicules soumis à immatriculation en France.</li>
+                <li>Structuration d'un guide sur les anomalies d'édition selon la nature du message d'erreur : qui contacter, quel type de demande ouvrir ou comment intervenir dans la transaction.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Réduction des allers-retours et des rejets d'édition en permettant de corriger l'origine du blocage et de relancer l'édition du courrier.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 7 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">7. Éditique &amp; conformité : courriers, dépliants et supports marketing</h3>
+            <p class="project-brief">Mise à jour des documents éditiques et des supports commerciaux, Triman sur tous les courriers, anomalie marketing repérée en recette avant mise en production.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-7">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-7" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte &amp; Enjeu</h4>
+              <p>Décliner les exigences métier et réglementaires dans les documents et les parcours, et tenir à jour les supports commerciaux demandés par le marketing.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Mise à jour des documents éditiques et des dépliants commerciaux (tracts) à la demande du marketing, avec l'outil éditique.</li>
+                <li>Mise en œuvre des exigences après cadrage juridique et suivi des contrôles.</li>
+                <li>Vigilance en recette : à 4 jours de la mise en production, repérage d'une anomalie sur un document marketing client (version destinée à l'imprimeur, en quadrichromie, diffusée en dématérialisé).</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Triman mis en place sur tous les courriers, et version du document marketing corrigée avant la mise en production.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 8 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">8. Synthèses PDF BusinessObjects pour les garages agréés</h3>
+            <p class="project-brief">Document de suivi de performance diffusé à chaque garage agréé : satisfaction des clients et indicateurs de coût de réparation.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-8">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-8" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte &amp; Enjeu</h4>
+              <p>Mettre à disposition de chaque garage agréé une synthèse de sa performance (satisfaction des clients, coût de réparation).</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA &amp; Arbitrage</h4>
+              <ul>
+                <li>Cadrage du document sous BusinessObjects : indicateurs de satisfaction et calcul du coût de réparation par garage.</li>
+                <li>Remise en perspective face à une remise en question sécurité : rappel du cadre déjà validé trois ans auparavant pour sécuriser la poursuite du sujet.</li>
+                <li>Identification de la personne capable de réaliser l'édition PDF sous BusinessObjects et coordination pour débloquer la diffusion.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Blocage levé et synthèse PDF diffusée sur la plateforme de chaque garage agréé.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 9 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">9. Optimisation des règles de gestion - Accords Haut de gamme</h3>
+            <p class="project-brief">Correction d'une incohérence de seuils ayant généré des demandes de validation inutiles et réduction d'environ 30 % des appels téléphoniques.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-9">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-9" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte &amp; Enjeu</h4>
+              <p>Des gestionnaires sollicitaient régulièrement une validation pour savoir s'ils pouvaient accorder certains Accords Haut de gamme, générant des appels et des demandes de confirmation évitables.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA &amp; Arbitrage</h4>
+              <ul>
+                <li>Analyse du volume de demandes remontées pour les accords situés dans une tranche de seuils déterminée.</li>
+                <li>Identification d'une incohérence : une classe de valeur inférieure déclenchait une demande d'accord, alors qu'une autre classe de valeur supérieure n'en nécessitait pas.</li>
+                <li>Validation de l'ajustement de la règle de gestion avec les parties prenantes afin que ces demandes injustifiées ne soient plus remontées.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Réduction d'environ 30 % des appels téléphoniques liés à ces demandes de validation.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projet 10 -->
+      <article class="project-card">
+        <div class="project-summary-bar">
+          <div>
+            <h3 class="project-title">10. Analyse fonctionnelle et sécurisation des règles - Représentant et représentant légal (Vélo / VAE Pro)</h3>
+            <p class="project-brief">Identification d'un écart d'interprétation sur la signature électronique et clarification des notions métier en lien avec les parties prenantes.</p>
+          </div>
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="proj-10">
+            Voir les détails
+          </button>
+        </div>
+        <div id="proj-10" class="project-details" hidden>
+          <div class="details-grid">
+            <div class="detail-box">
+              <h4>Contexte &amp; Enjeu</h4>
+              <p>Lors de la recette du parcours Vélo / VAE Pro, une interrogation est apparue sur l'articulation entre les notions de représentant et de représentant légal dans le cadre de la signature électronique, dans un contexte de réutilisation d'un existant.</p>
+            </div>
+            <div class="detail-box">
+              <h4>Action MOA</h4>
+              <ul>
+                <li>Analyse précise des deux notions et de leurs implications fonctionnelles et techniques sur le parcours.</li>
+                <li>Partage du diagnostic avec les équipes métier et SI afin d'éclairer les impacts d'un maintien ou d'une évolution de la règle.</li>
+                <li>Prise en compte de la décision arrêtée avec les parties prenantes dans le cadrage et le suivi de recette.</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Impact</h4>
+              <p>Clarification documentée des règles de gestion et visibilité partagée sur les enjeux fonctionnels et opérationnels de la décision retenue.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <details class="glossary-box">
+        <summary>Repères rapides : définition des sigles utilisés dans mon parcours</summary>
+        <ul>
+          <li><strong>MOA / AMOA :</strong> Maîtrise d'Ouvrage / Assistance à Maîtrise d'Ouvrage (cadrage métier, spécifications fonctionnelles, recette).</li>
+          <li><strong>FVA :</strong> Fichier des Véhicules Assurés (répertorie certaines informations relatives aux contrats d'assurance pour faciliter les contrôles des forces de l'ordre dans la lutte contre la non-assurance).</li>
+          <li><strong>SRA :</strong> Sécurité et Réparation Automobiles (classifications véhicules et données techniques).</li>
+          <li><strong>VIN (WMI, VDS, VIS) :</strong> Numéro d'identification du véhicule et ses segments constitutifs.</li>
+          <li><strong>RGPD :</strong> Règlement général sur la protection des données (protection des données personnelles et contrôle des accès).</li>
+          <li><strong>ACPR :</strong> Autorité de contrôle prudentiel et de résolution (cadre de supervision et conformité opérationnelle en assurance).</li>
+          <li><strong>DDAC :</strong> Diverses Dispositions d'Adaptation au droit Communautaire (réforme de l'assurance : protection des souscripteurs, transparence de l'information, encadrement de l'intermédiation).</li>
+          <li><strong>Éditique :</strong> production automatisée des documents (courriers, contrats, dépliants) à partir des données de gestion.</li>
+          <li><strong>Triman :</strong> signalétique de tri obligatoire sur les produits et documents concernés.</li>
+          <li><strong>BusinessObjects :</strong> outil de reporting utilisé pour produire des synthèses et des éditions à partir des données.</li>
+          <li><strong>VAE :</strong> Vélo à Assistance Électrique (parcours assurance Vélo).</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Section 4 : Compétences & périmètre -->
+    <section id="competences" class="section-block card" aria-labelledby="title-comp">
+      <div id="header-comp" class="section-header">
+        <div>
+          <span class="section-kicker">Savoir-faire & cadre clair</span>
+          <h2 id="title-comp" class="section-title">Compétences & périmètre d'intervention</h2>
+        </div>
+        <p class="section-subtitle">Une présentation fidèle à mon parcours réel pour des échanges efficaces</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Maîtrise d'ouvrage & Pilotage</h3>
+          <ul>
+            <li>Recueil, cadrage et priorisation des besoins métier, analyse des impacts fonctionnels et des contraintes techniques, rédaction de spécifications fonctionnelles</li>
+            <li>Analyse critique et sécurisation fonctionnelle : vérification de la cohérence des besoins, challenge des choix fonctionnels, analyse des impacts et sécurisation des règles de gestion</li>
+            <li>Aide à la décision et arbitrage entre parties prenantes, avec mise en cohérence du dialogue entre métiers et équipes techniques</li>
+            <li>Challenge des demandes dont la cohérence fonctionnelle pose question, sans application mécanique d'une règle inadaptée</li>
+            <li>Pratiques de travail inspirées des méthodes agiles Scrum et Kanban, adaptées au contexte des projets et aux contraintes métier et techniques</li>
+            <li>Conception et optimisation de parcours utilisateurs (intranet, web, mobile)</li>
+            <li>Préparation et exécution de la recette fonctionnelle (HP Quality Center / HP ALM)</li>
+            <li>Déclinaison opérationnelle des évolutions et accompagnement au changement</li>
+            <li>Interface entre les métiers (production, sinistres, finances, marketing, réseaux) et le SI</li>
+            <li>Pilotage de la recette jusqu'à la mise en production et présentation en comités de pilotage</li>
+            <li>Levée de blocages entre équipes (technique, sécurité, métier)</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Données, Référentiels & Outils</h3>
+          <ul>
+            <li>Référent fonctionnel FVA (contrôle VIN : WMI, VDS, VIS) et référent fonctionnel SRA</li>
+            <li>Référent fonctionnel habilitation &amp; conformité opérationnelle : conduite du contrôle annuel des habilitations (revue des profils et des droits d'accès, traitement des écarts) sur environ 100 profils utilisateurs selon les règles internes et exigences RGPD / ACPR</li>
+            <li>Documentation technique & procédures de traitement des anomalies d'édition</li>
+            <li>Microsoft 365 (Word, Excel : tableaux croisés dynamiques et formules courantes, PowerPoint, Teams)</li>
+            <li>Éditique : mise à jour des courriers, documents et supports commerciaux avec l'outil éditique, conformité (Triman)</li>
+            <li>Environnements & outils connus : 3270, HTML</li>
+            <li>Figma (utilisateur)</li>
+            <li>Langues : anglais et italien, niveau scolaire</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scope-note" role="note">
+        <strong>Périmètre assumé &amp; transposabilité :</strong> Mon cœur de métier est l'assurance côté MOA / analyse fonctionnelle / données,
+        avec des méthodes (cadrage métier, qualité et contrôle de données, recette, conformité opérationnelle et documentation) transposables à d'autres secteurs.
+        Je ne réalise pas de développement logiciel (pas de code applicatif), la veille juridique est assurée par les juristes
+        et la création technique des habilitations relève des équipes dédiées.
+      </div>
+    </section>
+
+    <!-- Section 5 : Critères de recherche & Formation -->
+    <section id="formation" class="section-block card" aria-labelledby="title-form">
+      <div id="header-form" class="section-header">
+        <div>
+          <span class="section-kicker">Projet professionnel & Parcours académique</span>
+          <h2 id="title-form" class="section-title">Critères de recherche & Formation</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Recherche actuelle</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Postes visés</span>
+              <span class="info-val">Chef de projet MOA / AMOA (rôle de chef de projet), Chargé d'études MOA / AMOA, Business Analyst</span>
+            </li>
+            <li class="is-block">
+              <span class="info-label">Périmètre métier</span>
+              <div class="info-val scope-text">
+                <p><strong>Assurance et autres secteurs d'activité.</strong> Expérience confirmée en environnement assurance (Auto, interventions en Habitation), avec des méthodes de cadrage, de recette et de pilotage transposables à d'autres domaines.</p>
+                <p><strong>Coordination transverse des différentes entités</strong> (équipes métier, SI, éditique, marketing, juridique, actuariat, réseau, financier/recouvrement, matériel) :</p>
+                <ul>
+                  <li>Cadrage et priorisation des besoins, conception et recette</li>
+                  <li>Mise en œuvre des règles de gestion, gestion des incidents</li>
+                  <li>Formation et communication interne, conformité opérationnelle</li>
+                </ul>
+                <p><strong>Projets France et international</strong> (Espagne, Italie, Belgique) : pilotés depuis le Siège en coordination avec les interlocuteurs métier des pays et les équipes SI.</p>
+              </div>
+            </li>
+            <li>
+              <span class="info-label">Type de contrat</span>
+              <span class="info-val">Salarié (CDI ou mission longue durée)</span>
+            </li>
+            <li>
+              <span class="info-label">Localisation</span>
+              <span class="info-val">Strasbourg (~10 km maximum)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Formation</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Niveau supérieur</span>
+              <span class="info-val">Niveau DPECF (comptabilité / gestion)</span>
+            </li>
+            <li>
+              <span class="info-label">Baccalauréat</span>
+              <span class="info-val">Bac G3 (Techniques commerciales / gestion)</span>
+            </li>
+            <li>
+              <span class="info-label">Diplôme professionnel</span>
+              <span class="info-val">BEP Vente Action Marchande</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 : Contact -->
+    <section id="contact" class="section-block card" aria-labelledby="title-contact">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Prise de contact</span>
+          <h2 id="title-contact" class="section-title">Échanger sur une opportunité</h2>
+        </div>
+        <p class="section-subtitle">Préparez un message clair et ouvrez-le directement dans votre messagerie</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <div class="contact-tile">
+            <div class="contact-tile-label">Candidat</div>
+            <div class="contact-tile-value">Nicola Ascenzo</div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-tile-label">E-mail de réception</div>
+            <div class="contact-tile-value"><a href="mailto:ascenzni@msn.com">ascenzni@msn.com</a></div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-tile-label">Secteur géographique</div>
+            <div class="contact-tile-value">Strasbourg & proximité immédiate (~10 km)</div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-tile-label">Postes visés</div>
+            <div class="contact-tile-value">Chef de projet MOA / AMOA, Chargé d'études MOA / AMOA, Business Analyst</div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-tile-label">Modalités</div>
+            <div class="contact-tile-value">CDI / Mission</div>
+          </div>
+        </div>
+
+        <form class="form-box" id="contactGeneratorForm" aria-label="Générateur de message de contact">
+          <div class="form-group">
+            <label for="senderName">Votre nom / Organisation</label>
+            <input type="text" id="senderName" class="form-control" placeholder="Ex. Claire Martin - Cabinet / Direction Projet" />
+          </div>
+
+          <div class="form-group">
+            <label for="topicSelect">Objet de l'échange</label>
+            <select id="topicSelect" class="form-control">
+              <option value="Opportunité - Chef de projet MOA / AMOA (pilotage, coordination métier & SI)">
+                Opportunité - Chef de projet MOA / AMOA (pilotage, coordination métier & SI)
+              </option>
+              <option value="Opportunité - Chargé d'études MOA / AMOA (Strasbourg &amp; alentours)">
+                Opportunité - Chargé d'études MOA / AMOA (Strasbourg &amp; alentours)
+              </option>
+              <option value="Opportunité - Business Analyst / Product Owner (Cadrage métier, données FVA/SRA & recette)">
+                Opportunité - Business Analyst / Product Owner (Cadrage métier, données FVA/SRA & recette)
+              </option>
+              <option value="Mission longue durée - Cadrage fonctionnel, fiabilisation des données ou recette">
+                Mission longue durée - Cadrage fonctionnel, fiabilisation des données ou recette
+              </option>
+              <option value="Premier échange / prise de contact autour d'un poste salarié à Strasbourg">
+                Premier échange / prise de contact autour d'un poste salarié à Strasbourg
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="messageBody">Message</label>
+            <textarea id="messageBody" class="form-control">Bonjour Nicola,
+
+Votre parcours en MOA / AMOA, avec une expérience de pilotage fonctionnel de projets en assurance, de coordination transverse entre les différentes entités du Groupe (métier, SI, éditique, marketing, juridique, actuariat, réseau, financier/recouvrement, matériel…), ainsi que de conception et recette de parcours Auto / Habitation, a retenu notre attention.
+
+Nous souhaiterions échanger avec vous sur votre expérience au sein des équipes Auto / Habitation, avec une expertise confirmée en Auto et des interventions en Habitation, ainsi que sur votre rôle de coordination transverse avec les différentes entités du Groupe : équipes métier, SI, éditique, marketing, juridique, actuariat, réseau, financier/recouvrement et matériel. Votre expérience couvre le cadrage, la conception et la recette de parcours (web, mobile, intranet), la gestion des incidents et anomalies, la mise en œuvre des règles métier, la formation des utilisateurs, la communication interne et la conformité (RGPD, audit d'environ 100 profils). Vous avez également travaillé sur des sujets métier en lien avec l'Espagne, l'Italie et la Belgique, en coordination avec les équipes SI du Siège pour les développements.
+
+Seriez-vous disponible pour un premier échange autour d'une opportunité basée à Strasbourg ?
+
+Cordialement,</textarea>
+          </div>
+
+          <input type="hidden" id="recipientEmail" value="ascenzni@msn.com" />
+
+          <div class="form-actions">
+            <a href="mailto:ascenzni@msn.com" class="btn btn-accent" id="openMailClientBtn">Ouvrir la messagerie</a>
+            <button type="button" class="btn btn-outline" id="copySubjectBtn">Copier l'objet</button>
+            <button type="button" class="btn btn-outline" id="copyMessageBtn">Copier le message</button>
+            <a href="https://www.linkedin.com/in/nicola-ascenzo-0a75511b1/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Profil LinkedIn</a>
+            <a href="CV_ASCENZO_Nicola.pdf" download class="btn btn-outline">Télécharger mon CV (PDF)</a>
+            <a href="#top" class="btn btn-outline">Haut de page</a>
+          </div>
+
+          <div class="feedback-msg" id="copyFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Nicola Ascenzo</strong> - Chargé d'études MOA • Strasbourg
+      </div>
+      <div class="no-print">
+        <a href="#profil">Profil</a> ·
+        <a href="#experiences">Expériences</a> ·
+        <a href="#realisations">Réalisations</a> ·
+        <a href="#contact">Contact</a> ·
+        <a href="https://www.linkedin.com/in/nicola-ascenzo-0a75511b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="CV_ASCENZO_Nicola.pdf" download>CV (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Menu mobile
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Remontée complète en haut de page sur le lien marque (NA Nicola Ascenzo)
+      const brandLink = document.querySelector(".brand[href='#top']");
+      if (brandLink) {
+        brandLink.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (navLinks && menuToggle) {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", "#top");
+          }
+        });
+      }
+
+      // Filtres d'expériences (gestion robuste par classe .active et affichage/masquage)
+      const filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn[data-filter]"));
+      const expItems = Array.prototype.slice.call(document.querySelectorAll(".exp-item[data-categories]"));
+
+      function applyExperienceFilter(filterValue) {
+        const activeFilter = (filterValue || "all").trim();
+        filterButtons.forEach(function (b) {
+          const isMatch = b.getAttribute("data-filter") === activeFilter;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        expItems.forEach(function (item) {
+          const rawCats = (item.getAttribute("data-categories") || "").trim();
+          const cats = rawCats ? rawCats.split(/\s+/) : [];
+          const show = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+          item.hidden = !show;
+          item.style.display = show ? "" : "none";
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.setAttribute("type", "button");
+        btn.addEventListener("click", function (event) {
+          event.preventDefault();
+          applyExperienceFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      applyExperienceFilter("all");
+
+      // Accordéons réalisations
+      function toggleAccordion(btn) {
+        const targetId = btn.getAttribute("aria-controls");
+        const panel = document.getElementById(targetId);
+        if (!panel) return;
+
+        const isOpen = btn.getAttribute("aria-expanded") === "true" || !panel.hidden;
+        const nextOpen = !isOpen;
+
+        btn.setAttribute("aria-expanded", String(nextOpen));
+        panel.hidden = !nextOpen;
+        panel.style.display = nextOpen ? "block" : "none";
+        btn.textContent = nextOpen ? "Masquer les détails" : "Voir les détails";
+      }
+
+      const accordionButtons = document.querySelectorAll(".accordion-btn[aria-controls]");
+      accordionButtons.forEach(function (btn) {
+        btn.setAttribute("type", "button");
+        btn.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          toggleAccordion(btn);
+        });
+      });
+
+      // Impression / PDF : déclenchement direct propre + panneau d'aide visible si le contexte bloque l'impression
+      const printCvBtn = document.getElementById("printCvBtn");
+      function showPrintBlockedNotice() {
+        let notice = document.getElementById("printFallbackNotice");
+        if (!notice) {
+          notice = document.createElement("div");
+          notice.id = "printFallbackNotice";
+          notice.setAttribute("role", "status");
+          notice.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:0.88rem;line-height:1.45;";
+          notice.innerHTML = "<strong>Impression bloquée dans cet aperçu :</strong> ouvrez le fichier HTML directement dans votre navigateur (<strong>Ctrl + P</strong> puis <em>Enregistrer au format PDF</em>).";
+          if (printCvBtn && printCvBtn.parentNode) {
+            printCvBtn.parentNode.insertAdjacentElement("afterend", notice);
+          }
+        }
+      }
+
+      if (printCvBtn) {
+        printCvBtn.addEventListener("click", function () {
+          try {
+            window.focus();
+            window.print();
+          } catch (e) {
+            showPrintBlockedNotice();
+          }
+        });
+      }
+
+      // Copie de l'objet complet et du message de contact
+      const copySubjectBtn = document.getElementById("copySubjectBtn");
+      const copyBtn = document.getElementById("copyMessageBtn");
+      const senderInput = document.getElementById("senderName");
+      const topicSelect = document.getElementById("topicSelect");
+      const messageBody = document.getElementById("messageBody");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      function copyTextToClipboard(textToCopy, successLabel, fallbackElement) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(function () {
+            copyFeedback.textContent = successLabel;
+          }).catch(function () {
+            if (fallbackElement && fallbackElement.select) {
+              fallbackElement.select();
+              document.execCommand("copy");
+            }
+            copyFeedback.textContent = successLabel;
+          });
+        } else {
+          if (fallbackElement && fallbackElement.select) {
+            fallbackElement.select();
+            document.execCommand("copy");
+          }
+          copyFeedback.textContent = successLabel;
+        }
+      }
+
+      if (copySubjectBtn && topicSelect && copyFeedback) {
+        copySubjectBtn.addEventListener("click", function () {
+          const fullSubject = topicSelect.value;
+          copyTextToClipboard(fullSubject, "Objet complet copié : " + fullSubject, topicSelect);
+        });
+      }
+
+      const recipientInput = document.getElementById("recipientEmail");
+      const openMailBtn = document.getElementById("openMailClientBtn");
+
+      function buildMailtoUrl() {
+        const rawTo = recipientInput && recipientInput.value.trim() ? recipientInput.value.trim() : "ascenzni@msn.com";
+        const to = encodeURIComponent(rawTo);
+        const subject = topicSelect && topicSelect.value ? encodeURIComponent(topicSelect.value) : "";
+        const senderPrefix = senderInput && senderInput.value.trim() ? "De : " + senderInput.value.trim() + "\n\n" : "";
+        const bodyText = senderPrefix + (messageBody ? messageBody.value.trim() : "");
+        const body = encodeURIComponent(bodyText);
+        return "mailto:" + to + "?subject=" + subject + "&body=" + body;
+      }
+
+      if (openMailBtn && topicSelect && messageBody && copyFeedback) {
+        openMailBtn.addEventListener("click", function (event) {
+          event.preventDefault();
+          const mailtoUrl = buildMailtoUrl();
+          copyFeedback.textContent = "Ouverture du client mail avec l'objet et le message préremplis.";
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copyBtn && messageBody && copyFeedback) {
+        copyBtn.addEventListener("click", function () {
+          const sender = senderInput && senderInput.value.trim() ? "De : " + senderInput.value.trim() + "\n" : "";
+          const topic = topicSelect && topicSelect.value ? "Objet : " + topicSelect.value + "\n\n" : "";
+          const fullText = sender + topic + messageBody.value.trim();
+          copyTextToClipboard(fullText, "Message copié dans le presse-papiers.", messageBody);
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Définitions des sigles : [nom complet, explication courte]
+      var DEFS = {
+        "MOA": ["Maîtrise d'ouvrage", "Côté métier : exprime les besoins, rédige les spécifications fonctionnelles et valide la recette."],
+        "AMOA": ["Assistance à maîtrise d'ouvrage", "Appui à la maîtrise d'ouvrage : cadrage des besoins, spécifications et pilotage de la recette."],
+        "FVA": ["Fichier des Véhicules Assurés", "Répertorie certaines informations relatives aux contrats d'assurance afin de faciliter les contrôles des forces de l'ordre dans la lutte contre la non-assurance."],
+        "SRA": ["Sécurité et Réparation Automobiles", "Classifications des véhicules et données techniques utilisées pour la tarification et la gestion automobile."],
+        "B2C": ["Business to Consumer", "Activités et parcours destinés aux clients particuliers."],
+        "B2B": ["Business to Business", "Activités et parcours destinés aux professionnels et partenaires."],
+        "VIN": ["Numéro d'identification du véhicule", "Code de 17 caractères composé de trois segments : WMI, VDS et VIS."],
+        "WMI": ["World Manufacturer Identifier", "Trois premiers caractères du VIN : ils identifient le constructeur."],
+        "VDS": ["Vehicle Descriptor Section", "Caractères 4 à 9 du VIN : ils décrivent les caractéristiques du véhicule."],
+        "VIS": ["Vehicle Indicator Section", "Caractères 10 à 17 du VIN : numéro de série propre au véhicule."],
+        "RGPD": ["Règlement général sur la protection des données", "Cadre européen de protection des données personnelles et de contrôle des accès."],
+        "ACPR": ["Autorité de contrôle prudentiel et de résolution", "Autorité qui supervise les assurances et les banques en France."],
+        "VAE": ["Vélo à Assistance Électrique", "Produit d'assurance concerné par le parcours de souscription Vélo / VAE."],
+        "DDAC": ["Diverses Dispositions d'Adaptation au droit Communautaire", "Loi de réforme de l'assurance : protège les souscripteurs en renforçant la transparence et la qualité de l'information, et encadre l'intermédiation."],
+        "IPID": ["Insurance Product Information Document", "Document d'information normalisé sur le produit d'assurance."],
+        "CP/CG": ["Conditions particulières / générales", "Documents contractuels remis à la souscription."],
+        "Triman": ["Triman", "Signalétique de tri obligatoire sur les produits et documents concernés."],
+        "ACM": ["Assurances du Crédit Mutuel", "Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie)."],
+        "CDI": ["Contrat à durée indéterminée", "Contrat de travail sans date de fin prévue."],
+        "DPECF": ["Diplôme préparatoire aux études comptables et financières", "Diplôme de niveau bac+2 en comptabilité et gestion, aujourd'hui remplacé par le DCG."],
+        "Bac G3": ["Baccalauréat G3 - Techniques commerciales", "Baccalauréat technologique de l'ancienne série Sciences et technologies tertiaires, option Techniques commerciales."],
+        "BEP": ["Brevet d'études professionnelles", "Diplôme professionnel de niveau CAP/BEP, ici dans la spécialité Vente Action Marchande."],
+        "HP Quality Center": ["HP Quality Center (intégré à HP ALM)", "Outil de gestion de la recette : plans de tests, exécution et suivi des anomalies."],
+        "HP ALM": ["HP Application Lifecycle Management", "Suite qui a intégré HP Quality Center : gestion des tests, de la recette et des anomalies."],
+        "FR/EN": ["Français / Anglais", "Documents ou attestations disponibles dans les deux langues."],
+        "Sold Secure": ["Sold Secure", "Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold)."],
+        "FUB": ["Fédération française des Usagers de la Bicyclette", "Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues »."],
+        "ART": ["Stichting ART", "Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles)."],
+        "SI": ["Système d'information", "Ensemble des applications et outils informatiques de l'entreprise."]
+      };
+
+      var RE = /\b(Sold Secure|FUB|ART|HP Quality Center|HP ALM|Bac G3|FR\/EN|ACM|CDI|DPECF|BEP|CP\/CG|AMOA|MOA|B2C|B2B|FVA|SRA|VIN|WMI|VDS|VIS|RGPD|ACPR|VAE|DDAC|IPID|Triman|SI)\b/g;
+      var SKIP = "script, style, textarea, select, option, button, summary, a, .glossary-box, .sigle";
+
+      function wrapNode(node) {
+        var text = node.nodeValue;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        var changed = false;
+        var m;
+        RE.lastIndex = 0;
+        while ((m = RE.exec(text))) {
+          var sigle = m[1];
+          // Dans « Formation », VAE = Validation des Acquis de l'Expérience : déjà développé en toutes lettres
+          if (sigle === "VAE" && node.parentElement.closest(".info-card")) continue;
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var el = document.createElement("abbr");
+          el.className = "sigle";
+          el.setAttribute("data-sigle", sigle);
+          el.textContent = sigle;
+          frag.appendChild(el);
+          last = m.index + sigle.length;
+          changed = true;
+        }
+        if (!changed) return;
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+
+      document.querySelectorAll(".hero, main").forEach(function (root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var p = n.parentElement;
+            if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(wrapNode);
+      });
+
+      // Info-bulle unique, positionnée près du sigle survolé
+      var tip = document.createElement("div");
+      tip.id = "sigleTip";
+      tip.setAttribute("role", "tooltip");
+      document.body.appendChild(tip);
+
+      function addLine(cls, txt) {
+        var d = document.createElement("div");
+        d.className = cls;
+        d.textContent = txt;
+        tip.appendChild(d);
+      }
+
+      function showTip(el) {
+        var key = el.getAttribute("data-sigle");
+        var def = DEFS[key];
+        if (!def) return;
+        tip.textContent = "";
+        addLine("sigle-tip-code", key);
+        if (def[0] !== key) addLine("sigle-tip-name", def[0]);
+        addLine("sigle-tip-desc", def[1]);
+        tip.style.display = "block";
+        var r = el.getBoundingClientRect();
+        var w = tip.offsetWidth;
+        var h = tip.offsetHeight;
+        var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
+        var top = r.top - h - 10;
+        if (top < 8) top = r.bottom + 10;
+        tip.style.left = left + "px";
+        tip.style.top = top + "px";
+      }
+
+      function hideTip() {
+        tip.style.display = "none";
+      }
+
+      document.addEventListener("mouseover", function (e) {
+        var t = e.target.closest ? e.target.closest(".sigle") : null;
+        if (t) showTip(t);
+      });
+      document.addEventListener("mouseout", function (e) {
+        var t = e.target.closest ? e.target.closest(".sigle") : null;
+        if (t) hideTip();
+      });
+      // Tactile : un appui affiche l'info-bulle, un appui ailleurs la ferme
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest(".sigle") : null;
+        if (t) showTip(t); else hideTip();
+      });
+      window.addEventListener("scroll", hideTip, { passive: true });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") hideTip();
+      });
+    })();
+  </script>
+</body>
+</html>
