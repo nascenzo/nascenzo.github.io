@@ -3884,6 +3884,18 @@ html body .laptop-screen .screen-btn-dark:hover,html body .laptop-screen .screen
     html body .laptop-screen .screen-photo-card img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:center 15%}
     @media (max-width:1020px){html body .first-page-stage .screen-photo-card{max-width:240px}}
   </style>
+
+  <style id="na-contact-photo-fix">
+    #screenViewContact .screen-box img{width:100%!important;max-width:300px!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/5;object-fit:cover!important;object-position:center 15%!important;margin:0 auto}
+    #screenViewContact > div:first-child{grid-template-columns:minmax(0,260px) minmax(0,1fr)!important;align-items:start!important}
+    @media (max-width:1100px){#screenViewContact > div:first-child{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch}}
+  </style>
+
+  <style id="na-home-photo-fix">
+    html body .first-page-stage .screen-body > .screen-photo-card{width:100%!important;max-width:260px!important;min-width:0!important;justify-self:center!important;align-self:start!important;box-sizing:border-box}
+    html body .first-page-stage .screen-body > .screen-photo-card > img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:center 15%!important}
+    @media (min-width:1021px){html body .first-page-stage .screen-body > .screen-photo-card{justify-self:start!important;max-width:220px!important}}
+  </style>
 </head>
 <body>
 
