@@ -5494,7 +5494,53 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           }
           measure();
         })();
+const screenGoConsoleBtn = document.getElementById("screenGoConsoleBtn");
+if (screenGoConsoleBtn) {
+  screenGoConsoleBtn.addEventListener("click", (e) => {
+    e.preventDefault();
 
+    const activeScBtn = document.querySelector(".screen-tab-btn.active");
+    const activeScTab = activeScBtn ? activeScBtn.getAttribute("data-sc-tab") : "";
+
+    const mapScToConsole = {
+      "sc-besoin": "panel-besoin",
+      "sc-avant-prod": "panel-avant-prod",
+      "sc-impact": "panel-comparateur",
+      "sc-coince": "panel-imprevus"
+    };
+
+    const targetConsoleTabId = mapScToConsole[activeScTab] || "panel-besoin";
+
+    if (modeStandardBtn && !modeStandardBtn.classList.contains("active")) {
+      modeStandardBtn.click();
+    }
+
+    const targetTabBtn = document.querySelector(`.tab-btn[data-tab-target="${targetConsoleTabId}"]`);
+    if (targetTabBtn) {
+      targetTabBtn.click();
+    }
+
+    if (targetConsoleTabId === "panel-besoin") {
+      const activeScNeed = document.querySelector(".screen-need-pill.active");
+      const needKey = activeScNeed ? activeScNeed.getAttribute("data-sc-need") : "";
+      if (needKey) {
+        const targetNeedPill = document.querySelector(`.need-pill[data-need="${needKey}"]`);
+        if (targetNeedPill) {
+          targetNeedPill.click();
+        }
+      }
+    }
+
+    wrappedSetAll(true, null);
+
+    const consoleSection = document.getElementById("console");
+    if (consoleSection) {
+      requestAnimationFrame(() => {
+        setTimeout(() => scrollWithHeaderOffset(consoleSection), 50);
+      });
+    }
+  });
+}
         // Lien "en cliquant ici" dans l'onglet 04 de l'écran -> défile vers le schéma complet en bas de page
         const goPanelImprevus = document.getElementById("goPanelImprevus");
         if (goPanelImprevus) {
