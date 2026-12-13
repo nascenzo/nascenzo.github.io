@@ -659,6 +659,28 @@
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Même liseré bleu au survol que les cartes d'expérience (.exp-item), pour toutes les cartes du site */
+    .pillar-card,
+    .skill-box,
+    .info-card,
+    .contact-tile,
+    .form-box {
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover,
+    .project-card:focus-within,
+    .pillar-card:hover,
+    .skill-box:hover,
+    .info-card:hover,
+    .contact-tile:hover,
+    .form-box:hover,
+    .form-box:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
     }
 
     .project-card + .project-card {
@@ -1344,8 +1366,8 @@
           <span class="exp-period">2026</span>
         </div>
         <ul class="exp-list">
-          <li>Analyse du besoin, cadrage fonctionnel et étude de faisabilité d'une solution de rapprochement financier destinée aux commerces de proximité.</li>
-          <li>À l'issue de l'étude, je recherche aujourd'hui un poste salarié en MOA / AMOA.</li>
+          <li>Analyse du besoin, cadrage fonctionnel et étude de faisabilité d'une solution de rapprochement financier destinée aux commerces de proximité : entretiens terrain auprès de commerçants du secteur CHR en Alsace, échange avec French Tech Est, business plan chiffré.</li>
+          <li>Je souhaite aujourd'hui remettre mon expertise MOA / AMOA au service d'une entreprise, dans un poste salarié.</li>
         </ul>
       </article>
 

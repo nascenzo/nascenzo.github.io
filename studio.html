@@ -3909,6 +3909,55 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
     html body .first-page-stage .screen-body > .screen-photo-card > img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:center 15%!important}
     @media (min-width:1021px){html body .first-page-stage .screen-body > .screen-photo-card{justify-self:start!important;max-width:220px!important}}
   </style>
+
+<style id="na-tabs-and-singleline-titles-fix">
+/* Titres sur une seule ligne (desktop & tablette) + adaptation responsive tablette & iPhone */
+#console .section-title,
+#perimetre-complet .section-title,
+#screenSubTitle {
+  max-width: none !important;
+  white-space: nowrap !important;
+}
+
+#console .section-title,
+#perimetre-complet .section-title {
+  font-size: clamp(1.15rem, 2.5vw, 2.4rem) !important;
+}
+
+#screenSubTitle {
+  font-size: clamp(0.96rem, 1.7vw, 1.25rem) !important;
+}
+
+@media (max-width: 900px) {
+  #console .section-title,
+  #perimetre-complet .section-title {
+    font-size: clamp(0.98rem, 3.2vw, 1.55rem) !important;
+  }
+  #screenSubTitle {
+    white-space: normal !important;
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #console .section-title,
+  #perimetre-complet .section-title {
+    white-space: normal !important;
+    font-size: clamp(1.1rem, 5vw, 1.4rem) !important;
+    line-height: 1.18 !important;
+  }
+}
+
+/* Sécurisation affichage des vues d'onglets dans l'écran */
+.laptop-screen .screen-mode-panel[hidden] {
+  display: none !important;
+}
+.laptop-screen .screen-mode-panel:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+}
+</style>
+
 </head>
 <body>
 
@@ -4191,7 +4240,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                     <div class="screen-box">
                       <h4>Expérience & postes clés</h4>
                       <ul>
-                        <li><strong>2026 - Étude de faisabilité entrepreneuriale (ZenPaie) :</strong> Analyse du besoin, cadrage fonctionnel et étude de faisabilité. Je recherche aujourd'hui un poste salarié.</li>
+                        <li><strong>2026 - Étude de faisabilité entrepreneuriale (ZenPaie) :</strong> Analyse du besoin, cadrage fonctionnel et étude de faisabilité : entretiens terrain auprès de commerçants du secteur CHR en Alsace, échange avec French Tech Est, business plan chiffré. Je souhaite remettre mon expertise <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> au service d'une entreprise.</li>
                         <li><strong>Oct. 2002 - fin 2025 - <span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> · Crédit Mutuel Alliance Fédérale (Strasbourg) :</strong> Chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span> / <span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> (rôle de chef de projet), équipe Auto / Habitation avec expertise confirmée en Auto (interventions en Habitation), périmètre France & international (Espagne, Italie, Belgique) : interface entre équipes métier, SI et éditique, conception & recette de parcours (web, mobile, intranet), mise en œuvre opérationnelle des règles, formation des utilisateurs, communication interne & conformité <span class="na-abbr" tabindex="0" data-abbr="RGPD" aria-label="RGPD — Règlement Général sur la Protection des Données : Cadre européen encadrant la collecte, l'usage, la sécurité, la durée de conservation et la traçabilité des données personnelles.">RGPD</span> / audit de ~100 profils.</li>
                         <li style="list-style:none;"><strong>Référent fonctionnel véhicules (<span class="na-abbr" tabindex="0" data-abbr="FVA" aria-label="FVA — Fichier des Véhicules Assurés : Fichier national de référence recensant les véhicules immatriculés et leur couverture d'assurance responsabilité civile.">FVA</span> & <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>) :</strong> 95 % du parc fiabilisé sur 2 millions d'automobiles.</li>
                          <li><strong>Jan. → Sept. 2002 :</strong> détachement webmaster, gestion documentaire et espaces intranet (Crédit Mutuel · Strasbourg).</li>
@@ -4547,8 +4596,8 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
     <section class="section-light" id="parcours-cv">
       <div class="container">
         <span class="eyebrow">CV & Parcours</span>
-        <h2 class="section-title">Expérience, outils, formation & Réalisations</h2>
-        <p class="section-subtitle zenpaie-hover-text">
+        <h2 class="section-title" style="max-width:none;font-size:clamp(1.35rem,2.7vw,2.1rem);">Parcours, compétences, outils, formation & réalisations</h2>
+        <p class="section-subtitle zenpaie-hover-text" style="max-width:none;">
           Parcours en assurance (début en intérim le 26 février 1996, embauche aux <span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> le 14 août 1996, jusqu'à fin déc. 2025), avec une longue pratique en <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span> / études assurance <span class="na-abbr" tabindex="0" data-abbr="IARD" aria-label="IARD — Incendie, Accidents et Risques Divers : Branche de l'assurance couvrant les biens et responsabilités (automobile, habitation, multirisques) par opposition à l'assurance de personnes/vie.">IARD</span> automobile sur un périmètre France et international (Espagne, Italie & Belgique), avec suivi de bases volumineuses, recette, conformité opérationnelle et référentiels.
         </p>
 
@@ -4556,10 +4605,15 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
           <article class="cv-card">
             <h3>Parcours & postes clés</h3>
 
+            <div class="cv-role-item" style="background:var(--bg-tint);border:1px solid var(--border-light);border-left:4px solid #f9b710;border-radius:14px;padding:12px 14px;margin-bottom:16px;">
+              <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Recherche actuelle</span>
+              <div class="cv-role-title amber-gold-title">Chef de projet / chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span></div>
+              <p class="zenpaie-hover-text" style="margin-top:4px;">Business Analyst · <span class="na-abbr" tabindex="0" data-abbr="CDI" aria-label="CDI — Contrat à Durée Indéterminée : Contrat de travail sans date de fin prévue, forme normale de la relation de travail salariée en France.">CDI</span> ou mission &gt; 1 an · Strasbourg (~10 km)</p>
+            </div>
             <div class="cv-role-item zenpaie-hover-scope">
               <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">2026</span>
               <div class="cv-role-title amber-gold-title">Étude de faisabilité entrepreneuriale (ZenPaie)</div>
-              <p class="zenpaie-hover-text" style="margin-top:6px;">Analyse du besoin, cadrage fonctionnel et étude de faisabilité.<br>Je recherche aujourd'hui un poste salarié.</p>
+              <p class="zenpaie-hover-text" style="margin-top:6px;">Entretiens terrain avec des commerçants CHR en Alsace, échange avec French Tech Est, cadrage fonctionnel, business plan chiffré.<br>Je souhaite remettre mon expertise <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> au service d'une entreprise.</p>
             </div>
             <div class="cv-role-item">
               <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Assurance <span class="na-abbr" tabindex="0" data-abbr="IARD" aria-label="IARD — Incendie, Accidents et Risques Divers : Branche de l'assurance couvrant les biens et responsabilités (automobile, habitation, multirisques) par opposition à l'assurance de personnes/vie.">IARD</span> (Automobile) · Octobre 2002 – fin déc. 2025</span>
@@ -4591,7 +4645,18 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
           </article>
 
           <article class="cv-card">
-            <h3>Outils, repères & formation</h3>
+            <h3>Compétences, outils & formation</h3>
+
+            <div class="cv-role-item">
+              <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Périmètre métier</span>
+              <div class="cv-role-title amber-gold-title">Compétences &amp; périmètre d'intervention</div>
+              <p class="zenpaie-hover-text">
+                Cadrage fonctionnel <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span>, analyse d'impacts, fiabilisation des données, recette applicative et conformité opérationnelle, avec un cadre clair : analyse métier et contrôle opérationnel, hors développement de code, hors macros complexes et hors veille juridique en amont.
+              </p>
+              <div style="margin-top:12px;">
+                <a href="index.html#competences" class="btn" style="background:#e3eefc;color:#0f172a;border-color:#f9b710;">Voir les compétences →</a>
+              </div>
+            </div>
 
             <div class="cv-role-item">
               <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Outils & environnements</span>
@@ -4612,14 +4677,12 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
             </div>
 
             <div class="cv-role-item">
-              <div class="cv-role-period period-black" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Recherche actuelle</div>
-              <div class="cv-role-title amber-gold-title"><span class="na-abbr" tabindex="0" data-abbr="CDI" aria-label="CDI — Contrat à Durée Indéterminée : Contrat de travail sans date de fin prévue, forme normale de la relation de travail salariée en France.">CDI</span> ou mission longue (> 1 an) - Strasbourg et proche périphérie (environ 10 km)</div>
-              <p class="zenpaie-hover-text" style="margin-top: 6px; font-weight: 700; color: var(--ink-dark);">Missions recherchées :</p>
-              <ul class="zenpaie-hover-text" style="margin-top: 6px;">
-                <li><strong>Analyse fonctionnelle & cadrage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> :</strong> recueil du besoin métier, expression fonctionnelle, parcours utilisateurs (web, mobile, intranet) et suivi de recette.</li>
-                <li><strong>Pilotage & coordination transversale :</strong> interface entre équipes métier, SI et éditique, suivi d'avancement et accompagnement/formation des utilisateurs.</li>
-                <li><strong>Fiabilisation des données & référentiels :</strong> contrôle qualité, détection d'anomalies et mise en conformité opérationnelle des règles internes (hors veille juridique et hors développement/code).</li>
-              </ul>
+              <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Jan. – sept. 2002</span>
+              <div class="cv-role-title amber-gold-title">Détachement webmaster · Gestion documentaire &amp; intranet</div>
+              <div class="cv-role-org employer-blue">Crédit Mutuel - Strasbourg</div>
+              <p class="zenpaie-hover-text">
+                Administration et mise à jour de contenus documentaires et d'espaces intranet destinés aux réseaux et aux clients, avec les outils internes de publication (3270 et Internet).
+              </p>
             </div>
 
             <div class="cv-role-item">
