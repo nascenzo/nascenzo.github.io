@@ -3758,6 +3758,15 @@ html body .laptop-screen .screen-btn-dark:hover,html body .laptop-screen .screen
 .na-kpi-dot[aria-current="true"]{background:#f9b710;box-shadow:0 0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){.na-kpi-track{transition:none}}
 
+
+/* Badge de disponibilité compact, centré sous le nom, sans agrandir la barre */
+.screen-brand-stack{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0}
+.screen-avail-mini{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(110,231,183,.35);border-radius:999px;padding:1px 9px 1px 7px;font-size:.64rem;font-weight:700;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
+.screen-avail-mini-dot{width:5px;height:5px;border-radius:50%;background:#10b981;box-shadow:0 0 6px rgba(16,185,129,.75);flex-shrink:0}
+html body .laptop-screen .screen-topbar{padding-top:9px!important;padding-bottom:9px!important}
+html body .laptop-screen .screen-topbar .screen-nav{gap:10px!important}
+html body .laptop-screen .screen-topbar .screen-nav-btn{padding:3px 12px!important;font-size:.76rem!important;border-width:1.5px!important;line-height:1.3!important}
+html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!important;font-size:.72rem!important;border-width:1.5px!important;line-height:1.3!important}
 </style>
 
   <style id="na-first-screen-responsive-fix">
@@ -3923,18 +3932,21 @@ html body .laptop-screen .screen-btn-dark:hover,html body .laptop-screen .screen
             <div class="laptop-camera" aria-hidden="true"></div>
             <div class="laptop-screen">
               <div class="screen-topbar">
+                <div class="screen-brand-stack">
                 <button type="button" class="screen-brand" id="screenHomeBrand" style="background:transparent;border:0;padding:0;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Revenir à l'accueil de l'écran">
                   <span class="screen-dot" aria-hidden="true"></span>
                   <span>NICOLA ASCENZO</span>
                   <span class="screen-brand-city">· STRASBOURG</span>
                 </button>
+                <span class="screen-avail-mini" role="status"><span class="screen-avail-mini-dot" aria-hidden="true"></span>Disponible - Poste salarié</span>
+                </div>
                 <nav class="screen-nav" aria-label="Sommaire dans l'écran" role="tablist" aria-orientation="horizontal" style="flex-wrap:nowrap;">
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="0" data-screen-mode="approach" id="screenNavApproach" style="white-space:nowrap;">Approche interactive</button>
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="cv" id="screenNavCv" style="white-space:nowrap;">CV & Parcours</button>
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="details" id="screenNavDetails" style="white-space:nowrap;">Détails & Profil</button>
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="contact" id="screenNavContact" style="white-space:nowrap;">Contact</button>
                 </nav>
-                <button type="button" class="screen-btn-all" id="screenToutAfficherBtn" aria-expanded="false" style="white-space:nowrap;flex-shrink:0;">Tout afficher</button>
+                <button type="button" class="screen-btn-all" id="screenToutAfficherBtn" aria-expanded="false" aria-label="Tout afficher" title="Afficher toutes les sections de la page" style="white-space:nowrap;flex-shrink:0;">▼ Tout afficher</button>
               </div>
               <div class="screen-scroll-notice" id="heroScrollNotice" role="status" aria-live="polite" style="margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;padding:8px 26px;text-align:center;">
                 <strong>Faites défiler la page pour voir le contenu complet</strong> : toutes les sections intégrées sont affichées (Console interactive, CV & Parcours, Réalisations et Profil).
@@ -4905,7 +4917,9 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           }
           if (screenToutAfficherBtn) {
             screenToutAfficherBtn.setAttribute("aria-expanded", String(show));
-            screenToutAfficherBtn.textContent = label;
+            screenToutAfficherBtn.textContent = show ? "▲ Réduire" : "▼ Tout afficher";
+            screenToutAfficherBtn.setAttribute("aria-label", label);
+            screenToutAfficherBtn.title = show ? "Revenir à l'affichage réduit" : "Afficher toutes les sections de la page";
           }
           if (heroScrollNotice) {
             heroScrollNotice.classList.toggle("visible", show);
