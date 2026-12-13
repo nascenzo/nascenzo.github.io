@@ -3660,6 +3660,7 @@ html body .laptop-screen .screen-body,html body .laptop-screen .screen-embedded-
 html body .laptop-screen .screen-headline,html body .laptop-screen .screen-sub-title{color:#fff!important}
 html body .laptop-screen .screen-lead{color:#eef3ff!important}
 html body .laptop-screen .screen-above-image-banner{background:#fff!important;color:#0f172a!important}
+html body .laptop-screen .screen-above-image-banner{white-space:normal!important;max-width:100%;box-sizing:border-box;text-wrap:balance;border-radius:22px;font-size:clamp(.72rem,.95vw,.88rem)!important;letter-spacing:.02em}
 html body .laptop-screen .screen-hover-tip{color:#cbd5e1!important}
 
 /* Cartes bleues */
@@ -5298,16 +5299,33 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           btn.addEventListener("click", (e) => {
             e.preventDefault();
             const mode = btn.getAttribute("data-screen-mode");
-            setScreenMode(mode);
+            navigateScreenMode(mode);
           });
         });
 
-        setScreenMode("overview");
+        /* Navigation par hash : le bouton Retour du navigateur revient à la vue précédente de l'écran */
+        const modeHashes = { approach: "#vue-approche", cv: "#vue-cv", details: "#vue-details", contact: "#vue-contact" };
+        const hashToMode = {};
+        Object.keys(modeHashes).forEach((k) => { hashToMode[modeHashes[k]] = k; });
+        function navigateScreenMode(mode) {
+          setScreenMode(mode);
+          const target = modeHashes[mode] || (location.pathname + location.search);
+          if (target === location.hash || !window.history || !history.pushState) return;
+          try {
+            if (window.__naReplaceHash) history.replaceState(null, "", target);
+            else history.pushState(null, "", target);
+          } catch (e) {}
+        }
+        window.__navigateScreenMode = navigateScreenMode;
+        setScreenMode(hashToMode[location.hash] || "overview");
+        window.addEventListener("popstate", () => {
+          setScreenMode(hashToMode[location.hash] || "overview");
+        });
         if (screenBackOverviewBtn) {
-          screenBackOverviewBtn.addEventListener("click", () => setScreenMode("overview"));
+          screenBackOverviewBtn.addEventListener("click", () => navigateScreenMode("overview"));
         }
         if (screenHomeBrandBtn) {
-          screenHomeBrandBtn.addEventListener("click", () => setScreenMode("overview"));
+          screenHomeBrandBtn.addEventListener("click", () => navigateScreenMode("overview"));
         }
 
         const scTabBtns = document.querySelectorAll(".screen-tab-btn");
@@ -5721,9 +5739,11 @@ if (screenGoConsoleBtn) {
 window.addEventListener("load", function () {
   try {
     var vue = new URLSearchParams(location.search).get("vue");
-    if (vue !== "approche") return;
+    if (vue !== "approche" || location.hash) return;
     var btn = document.querySelector('[data-screen-mode="approach"]');
+    window.__naReplaceHash = true;
     if (btn) btn.click();
+    window.__naReplaceHash = false;
     window.scrollTo(0, 0);
   } catch (e) {}
 });

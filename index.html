@@ -1201,8 +1201,8 @@
         <a href="#header-exp" class="nav-link">Expériences</a>
         <a href="#header-real" class="nav-link">Réalisations</a>
         <a href="#header-comp" class="nav-link">Compétences</a>
-        <a href="#header-form" class="nav-link">Critères de recherche & Formation</a>
-        <a href="studio.html?vue=approche" class="nav-studio">Mode Studio →</a>
+        <a href="#header-form" class="nav-link">Recherche & Formation</a>
+        <a href="studio.html?vue=approche" class="nav-studio" title="Même contenu, présenté de façon interactive (onglets, synthèse en 30 secondes)">Version interactive →</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
@@ -1228,7 +1228,7 @@
 
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Proposer un poste ou un échange</a>
-          <button type="button" class="btn btn-secondary" id="printCvBtn">Imprimer / Enregistrer en PDF</button>
+          <a href="CV_ASCENZO_Nicola.pdf" download class="btn btn-secondary">Télécharger mon CV (PDF)</a>
         </div>
 
         <div class="hero-meta">
@@ -2017,6 +2017,7 @@ Cordialement,</textarea>
         <a href="#experiences">Expériences</a> ·
         <a href="#realisations">Réalisations</a> ·
         <a href="#contact">Contact</a> ·
+        <a href="studio.html?vue=approche" title="Même contenu, présenté de façon interactive">Version interactive</a> ·
         <a href="https://www.linkedin.com/in/nicola-ascenzo-0a75511b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="CV_ASCENZO_Nicola.pdf" download>CV (PDF)</a>
       </div>
@@ -2346,6 +2347,30 @@ Cordialement,</textarea>
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") hideTip();
       });
+    })();
+  </script>
+  <script>
+    /* Scrollspy : le lien du menu suit la section affichée */
+    (function () {
+      "use strict";
+      var pairs = Array.prototype.slice.call(document.querySelectorAll(".nav-links .nav-link")).map(function (l) {
+        return { link: l, el: document.getElementById((l.getAttribute("href") || "").slice(1)) };
+      }).filter(function (p) { return p.el; });
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var y = 140, cur = null;
+        pairs.forEach(function (p) { if (p.el.getBoundingClientRect().top <= y) cur = p; });
+        pairs.forEach(function (p) {
+          var on = p === cur;
+          p.link.classList.toggle("active", on);
+          if (on) p.link.setAttribute("aria-current", "true"); else p.link.removeAttribute("aria-current");
+        });
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
     })();
   </script>
 </body>
