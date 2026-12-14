@@ -1823,6 +1823,9 @@
           <li><strong>Triman :</strong> signalétique de tri obligatoire sur les produits et documents concernés.</li>
           <li><strong>BusinessObjects :</strong> outil de reporting utilisé pour produire des synthèses et des éditions à partir des données.</li>
           <li><strong>VAE :</strong> Vélo à Assistance Électrique (parcours assurance Vélo).</li>
+          <li><strong>Scrum / Kanban :</strong> méthodes agiles. Scrum : cycles courts (sprints) avec rôles et rituels ; Kanban : tableau visuel des tâches qui limite le travail en cours.</li>
+          <li><strong>RACI :</strong> matrice de répartition des rôles : Réalisateur, Approbateur (un seul par ligne), Consulté, Informé.</li>
+          <li><strong>POC :</strong> Proof of Concept, expérimentation courte sur un périmètre réduit pour vérifier la faisabilité ou l'intérêt d'une solution avant un déploiement plus large.</li>
         </ul>
       </details>
     </section>
@@ -1856,6 +1859,7 @@
           </ul>
         </div>
 
+        <div style="display:grid;gap:16px;align-content:start;">
         <div class="skill-box">
           <h3>Données, Référentiels & Outils</h3>
           <ul>
@@ -1868,6 +1872,14 @@
             <li>Figma (utilisateur)</li>
             <li>Langues : anglais et italien, niveau scolaire</li>
           </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Pilotage & méthodes</h3>
+          <ul>
+            <li>Pilotage itératif / Agile : Scrum, Kanban, RACI, POC</li>
+          </ul>
+        </div>
         </div>
       </div>
 
@@ -2275,10 +2287,14 @@ Cordialement,</textarea>
 		"Sold Secure": ["Sold Secure", "Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold)."],
         "FUB": ["Fédération française des Usagers de la Bicyclette", "Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues »."],
         "ART": ["Stichting ART", "Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles)."],
-        "SI": ["Système d'information", "Ensemble des applications et outils informatiques de l'entreprise."]
+        "SI": ["Système d'information", "Ensemble des applications et outils informatiques de l'entreprise."],
+        "Scrum": ["Scrum (méthode agile)", "Travail par cycles courts (sprints) avec des rôles et rituels définis, pour livrer progressivement et ajuster le besoin."],
+        "Kanban": ["Kanban (méthode agile)", "Tableau visuel des tâches (à faire, en cours, terminé) qui limite le travail en cours et fluidifie le flux."],
+        "RACI": ["Matrice de répartition des rôles", "Pour chaque activité ou livrable : Réalisateur (fait le travail), Approbateur (responsable unique, valide), Consulté (avis avant décision), Informé (tenu au courant après)."],
+        "POC": ["Proof of Concept (preuve de concept)", "Expérimentation courte et ciblée, sur un périmètre réduit, pour vérifier la faisabilité ou l'intérêt d'une solution avant un déploiement plus large."]
       };
 
-      var RE = /\b(ABUS|Sold Secure|FUB|ART|HP Quality Center|HP ALM|Bac G3|FR\/EN|ACM|CDI|DPECF|BEP|CP\/CG|AMOA|MOA|B2C|B2B|FVA|SRA|VIN|WMI|VDS|VIS|RGPD|ACPR|VAE|DDAC|IPID|Triman|SI)\b/g;
+      var RE = /\b(ABUS|Sold Secure|FUB|ART|HP Quality Center|HP ALM|Bac G3|FR\/EN|ACM|CDI|DPECF|BEP|CP\/CG|AMOA|MOA|B2C|B2B|FVA|SRA|VIN|WMI|VDS|VIS|RGPD|ACPR|VAE|DDAC|IPID|Triman|SI|Scrum|Kanban|RACI|POC)\b/g;
       var SKIP = "script, style, textarea, select, option, button, summary, a, .glossary-box, .sigle";
 
       function wrapNode(node) {
