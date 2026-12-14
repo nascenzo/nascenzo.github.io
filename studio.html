@@ -4994,12 +4994,35 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           }
         };
 
+        /* Historique : chaque dépliage de la page (Console interactive, Tout afficher, liens de sections…)
+           crée une étape de l'historique ; la flèche Retour du navigateur revient donc à l'état et à la position précédents. */
+        let naNoPush = false;
+        const naIsExpanded = () => document.body.classList.contains("full-page-expanded");
+        const naSyncState = () => {
+          try { history.replaceState(Object.assign({}, history.state, { na: 1, expanded: naIsExpanded(), y: Math.round(window.scrollY) }), ""); } catch (e) {}
+        };
+        const naPushEntry = (expandedNext) => {
+          try {
+            naSyncState();
+            history.pushState({ na: 1, expanded: Boolean(expandedNext), y: Math.round(window.scrollY) }, "");
+          } catch (e) {}
+        };
+        const naApplyState = (st) => {
+          if (!st || !st.na) return;
+          naNoPush = true;
+          wrappedSetAll(Boolean(st.expanded), null);
+          naNoPush = false;
+          window.scrollTo({ top: Number(st.y) || 0, left: 0, behavior: "instant" });
+        };
+
         const originalSetAll = setAllSectionsVisible;
         const wrappedSetAll = (show, scrollTarget) => {
+          if (show && !naNoPush && !naIsExpanded()) naPushEntry(true);
           document.body.classList.toggle("full-page-expanded", Boolean(show));
           document.documentElement.classList.toggle("js-expanded-all", Boolean(show));
           originalSetAll(show, scrollTarget);
           syncAllButtons(show);
+          if (!naNoPush) naSyncState();
         };
 
         const lowerSectionLinks = document.querySelectorAll('a[href="#console"], a[href="#parcours-cv"]');
@@ -5392,17 +5415,44 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
         function navigateScreenMode(mode) {
           setScreenMode(mode);
           const target = modeHashes[mode] || (location.pathname + location.search);
-          if (target === location.hash || !window.history || !history.pushState) return;
+          if ((hashToMode[location.hash] || "overview") === mode) return; /* déjà sur cette vue : pas de nouvelle étape */
+          if (!window.history || !history.pushState) return;
           try {
-            if (window.__naReplaceHash) history.replaceState(null, "", target);
-            else history.pushState(null, "", target);
+            if (window.__naReplaceHash) {
+              history.replaceState({ na: 1, expanded: naIsExpanded(), y: Math.round(window.scrollY) }, "", target);
+            } else {
+              naSyncState();
+              history.pushState({ na: 1, expanded: naIsExpanded(), y: Math.round(window.scrollY) }, "", target);
+            }
           } catch (e) {}
         }
         window.__navigateScreenMode = navigateScreenMode;
         setScreenMode(hashToMode[location.hash] || "overview");
+
+        /* Retour / avancer : on rétablit la vue de l'écran, l'état déplié et la position de défilement de l'étape visée */
+        let naScrollTimer = null;
+        window.addEventListener("scroll", () => {
+          clearTimeout(naScrollTimer);
+          naScrollTimer = setTimeout(naSyncState, 150);
+        }, { passive: true });
+        window.addEventListener("pagehide", naSyncState);
         window.addEventListener("popstate", () => {
+          clearTimeout(naScrollTimer);
           setScreenMode(hashToMode[location.hash] || "overview");
+          naApplyState(history.state);
         });
+        try {
+          const navEntry = performance.getEntriesByType("navigation")[0];
+          const navType = navEntry ? navEntry.type : "";
+          const st0 = history.state;
+          const hasOwnState = Boolean(st0 && st0.na);
+          if (!(navType === "back_forward" && !hasOwnState) && "scrollRestoration" in history) history.scrollRestoration = "manual";
+          if ((navType === "back_forward" || navType === "reload") && hasOwnState) {
+            naApplyState(st0);
+            const jump = () => window.scrollTo({ top: Number(st0.y) || 0, left: 0, behavior: "instant" });
+            window.addEventListener("load", () => { jump(); setTimeout(jump, 250); setTimeout(jump, 800); });
+          }
+        } catch (e) {}
         if (screenBackOverviewBtn) {
           screenBackOverviewBtn.addEventListener("click", () => navigateScreenMode("overview"));
         }
