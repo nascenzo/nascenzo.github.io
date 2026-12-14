@@ -4567,7 +4567,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 
           <details class="na-glossary-box">
             <summary class="na-glossary-summary">
-              <span>Mini-glossaire des sigles & acronymes (MOA, AMOA, FVA, SRA, DDAC, IPID, IARD, CP/CG, HP ALM, POC...)</span>
+              <span>Mini-glossaire des sigles & acronymes (MOA, AMOA, FVA, SRA, DDAC, IPID, IARD, CP/CG, HP ALM, POC, RACI...)</span>
               <span aria-hidden="true">▾</span>
             </summary>
             <div class="na-glossary-grid">
@@ -4580,6 +4580,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
               <div class="na-glossary-item"><strong>IPID :</strong> document d'information normalisé sur le produit d'assurance (garanties, exclusions).</div>
               <div class="na-glossary-item"><strong>CP / CG :</strong> Conditions Particulières (propres au contrat/client) et Conditions Générales (cadre commun).</div>
               <div class="na-glossary-item"><strong>FR/EN :</strong> documents / attestations disponibles en français et en anglais.</div>
+              <div class="na-glossary-item"><strong>RACI :</strong> matrice de répartition des rôles : Réalisateur, Approbateur (unique), Consulté, Informé.</div>
               <div class="na-glossary-item"><strong>Triman :</strong> signalétique de tri et recyclage apposée sur les produits/courriers concernés.</div>
               <div class="na-glossary-item"><strong>HP ALM / Quality Center :</strong> outil de gestion de recette, cahiers de tests et suivi des anomalies.</div>
               <div class="na-glossary-item"><strong>POC :</strong> Proof of Concept (preuve de concept / expérimentation ciblée avant généralisation).</div>
@@ -4676,6 +4677,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 <span class="cv-tool-chip">Outil éditique</span>
                 <span class="cv-tool-chip">Outil de publication interne</span>
                 <span class="cv-tool-chip">Pilotage itératif / Agile & <span class="na-abbr" tabindex="0" data-abbr="POC" aria-label="POC — Proof of Concept (Preuve de concept) : Expérimentation ciblée et rapide destinée à vérifier la faisabilité ou l'intérêt d'une approche avant déploiement à plus grande échelle.">POC</span> transverses</span>
+                <span class="cv-tool-chip"><span class="na-abbr" tabindex="0" data-abbr="RACI" aria-label="RACI — Matrice de répartition des rôles : pour chaque activité ou livrable, qui est Réalisateur (fait le travail), Approbateur (responsable unique, valide), Consulté (donne son avis avant décision) et Informé (tenu au courant après). Règle d'or : un seul Approbateur par ligne.">RACI</span></span>
                 <span class="cv-tool-chip">Périmètre international : Espagne, Italie & Belgique</span>
               </div>
             </div>
@@ -4743,7 +4745,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 
         <details class="na-glossary-box" id="glossaire-sigles">
           <summary class="na-glossary-summary">
-            <span>Repères rapides — Définition des sigles utilisés dans mon parcours (MOA, AMOA, IARD, FVA, SRA, DDAC, IPID, CP/CG, Triman, FR/EN, HP ALM, POC)</span>
+            <span>Repères rapides — Définition des sigles utilisés dans mon parcours (MOA, AMOA, IARD, FVA, SRA, DDAC, IPID, CP/CG, Triman, FR/EN, HP ALM, POC, RACI)</span>
             <span aria-hidden="true">▾</span>
           </summary>
           <div class="na-glossary-grid">
@@ -4755,6 +4757,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
             <div class="na-glossary-item"><strong>DDAC :</strong> devoir de conseil / remise d'information préalable à la souscription d'un contrat d'assurance.</div>
             <div class="na-glossary-item"><strong>IPID :</strong> fiche d'information standardisée présentant l'essentiel d'un contrat d'assurance.</div>
             <div class="na-glossary-item"><strong>CP / CG :</strong> Conditions Particulières (spécifiques au dossier/contrat) et Conditions Générales.</div>
+            <div class="na-glossary-item"><strong>RACI :</strong> matrice de répartition des rôles : Réalisateur, Approbateur (unique), Consulté, Informé.</div>
             <div class="na-glossary-item"><strong>FR/EN :</strong> versions ou attestations en français et en anglais.</div>
             <div class="na-glossary-item"><strong>Triman :</strong> signalétique d'information sur le tri / recyclage des produits et supports.</div>
             <div class="na-glossary-item"><strong>HP ALM / HP Quality Center :</strong> outil de pilotage de la recette applicative et du suivi des anomalies.</div>
@@ -5705,6 +5708,7 @@ if (screenGoConsoleBtn) {
       "HP ALM": { title: "HP Application Lifecycle Management (ex-HP Quality Center)", desc: "Suite logicielle de gestion du cycle de vie des tests et de la recette applicative (cahiers de tests, exécution, suivi des anomalies)." },
       "HP Quality Center": { title: "HP Quality Center (désormais intégré à HP ALM)", desc: "Outil de référence pour structurer les plans de recette, tracer les cas de test et piloter la correction des anomalies." },
       "POC": { title: "Proof of Concept (Preuve de concept)", desc: "Expérimentation ciblée et rapide destinée à vérifier la faisabilité ou l'intérêt d'une approche avant déploiement à plus grande échelle." },
+      "RACI": { title: "Matrice RACI (répartition des rôles)", desc: "Pour chaque activité ou livrable : Réalisateur (fait le travail), Approbateur (responsable unique, valide), Consulté (donne son avis avant décision), Informé (tenu au courant après). Règle d'or : un seul Approbateur par ligne." },
       "RGPD": { title: "Règlement Général sur la Protection des Données", desc: "Cadre européen encadrant la collecte, l'usage, la sécurité, la durée de conservation et la traçabilité des données personnelles." },
       "VAE": { title: "Vélo à Assistance Électrique", desc: "Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h." },
       "ACM": { title: "Assurances du Crédit Mutuel", desc: "Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie)." },
