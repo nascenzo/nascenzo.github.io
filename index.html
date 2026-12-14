@@ -1534,13 +1534,13 @@
                 <li>Conception d'un parcours en 3 étapes, du devis à la souscription, sur app et web.</li>
                 <li>Cadrage d'une liste dans une combo box à saisie intuitive pour structurer + 800 marques de vélos.</li>
                 <li>Règles de calcul automatique de la date d'effet.</li>
-                <li>Analyse, à la demande du métier, du niveau d'antivol ouvrant droit à la garantie vol : comparatif d'offres et document de recommandation (critères retenus : ABUS sécurité 10 ou supérieur, ART catégorie 2 ou supérieure, FUB 2 roues ou supérieur, Sold Secure Silver ou Gold, SRA).</li>
+                <li>Analyse, en lien avec l'équipe produit, du niveau d'antivol ouvrant droit à la garantie vol : comparatif d'offres et recommandation fondée sur les labels reconnus (ABUS, ART, FUB, Sold Secure, SRA).</li>
                 <li>Intégration de la signature électronique et des documents (DDAC, IPID, CP/CG, Triman, fiches d'information).</li>
               </ul>
             </div>
             <div class="detail-box">
               <h4>Impact</h4>
-              <p>Parcours homogène et simplifié de plus de 30 %, réduction des saisies manuelles et conformité documentaire assurée dès la souscription. Garantie vol accordée aux vélos protégés par un antivol conforme aux critères : l'intervention en cas de vol se justifie par le dispositif de sécurisation utilisé.</p>
+              <p>Parcours homogène et simplifié de plus de 30 %, réduction des saisies manuelles et conformité documentaire assurée dès la souscription. Garantie vol accordée aux vélos protégés par un antivol conforme à des critères objectifs et identifiables (labels reconnus), pour une règle claire côté client comme côté gestion.</p>
             </div>
           </div>
         </div>
@@ -1702,7 +1702,9 @@
             </div>
             <div class="detail-box">
               <h4>Impact</h4>
-              <p>Triman mis en place sur tous les courriers, et version du document marketing corrigée avant la mise en production.</p>
+              <p>Documents éditiques et dépliants diffusés aux clients en correspondance avec les demandes du marketing.</p>
+              <p>Exigences réglementaires appliquées après cadrage juridique : Triman présent sur tous les courriers.</p>
+              <p>Anomalie détectée en recette, à 4 jours de la mise en production : version corrigée à temps avant le déploiement.</p>
             </div>
           </div>
         </div>
@@ -2269,13 +2271,14 @@ Cordialement,</textarea>
         "HP Quality Center": ["HP Quality Center (intégré à HP ALM)", "Outil de gestion de la recette : plans de tests, exécution et suivi des anomalies."],
         "HP ALM": ["HP Application Lifecycle Management", "Suite qui a intégré HP Quality Center : gestion des tests, de la recette et des anomalies."],
         "FR/EN": ["Français / Anglais", "Documents ou attestations disponibles dans les deux langues."],
-        "Sold Secure": ["Sold Secure", "Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold)."],
+        "ABUS": ["ABUS", "Fabricant d'antivols qui classe ses modèles de vélo selon son échelle interne de sécurité (de 1 à 15)."],
+		"Sold Secure": ["Sold Secure", "Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold)."],
         "FUB": ["Fédération française des Usagers de la Bicyclette", "Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues »."],
         "ART": ["Stichting ART", "Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles)."],
         "SI": ["Système d'information", "Ensemble des applications et outils informatiques de l'entreprise."]
       };
 
-      var RE = /\b(Sold Secure|FUB|ART|HP Quality Center|HP ALM|Bac G3|FR\/EN|ACM|CDI|DPECF|BEP|CP\/CG|AMOA|MOA|B2C|B2B|FVA|SRA|VIN|WMI|VDS|VIS|RGPD|ACPR|VAE|DDAC|IPID|Triman|SI)\b/g;
+      var RE = /\b(ABUS|Sold Secure|FUB|ART|HP Quality Center|HP ALM|Bac G3|FR\/EN|ACM|CDI|DPECF|BEP|CP\/CG|AMOA|MOA|B2C|B2B|FVA|SRA|VIN|WMI|VDS|VIS|RGPD|ACPR|VAE|DDAC|IPID|Triman|SI)\b/g;
       var SKIP = "script, style, textarea, select, option, button, summary, a, .glossary-box, .sigle";
 
       function wrapNode(node) {
