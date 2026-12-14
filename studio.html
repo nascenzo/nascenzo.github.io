@@ -3992,10 +3992,10 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 <span class="screen-avail-mini" role="status"><span class="screen-avail-mini-dot" aria-hidden="true"></span>Disponible - Poste salarié</span>
                 </div>
                 <nav class="screen-nav" aria-label="Sommaire dans l'écran" role="tablist" aria-orientation="horizontal" style="flex-wrap:nowrap;">
-                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="0" data-screen-mode="approach" id="screenNavApproach" style="white-space:nowrap;">Approche interactive</button>
-                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="cv" id="screenNavCv" style="white-space:nowrap;">CV & Parcours</button>
-                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="details" id="screenNavDetails" style="white-space:nowrap;">Détails & Profil</button>
-                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="contact" id="screenNavContact" style="white-space:nowrap;">Contact</button>
+                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="0" data-screen-mode="approach" id="screenNavApproach" aria-controls="screenViewApproach" style="white-space:nowrap;">Approche interactive</button>
+                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="cv" id="screenNavCv" aria-controls="screenViewCv" style="white-space:nowrap;">CV & Parcours</button>
+                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="details" id="screenNavDetails" aria-controls="screenViewDetails" style="white-space:nowrap;">Détails & Profil</button>
+                  <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="contact" id="screenNavContact" aria-controls="screenViewContact" style="white-space:nowrap;">Contact</button>
                 </nav>
                 <button type="button" class="screen-btn-all" id="screenToutAfficherBtn" aria-expanded="false" aria-label="Tout afficher" title="Afficher toutes les sections de la page" style="white-space:nowrap;flex-shrink:0;">▼ Tout afficher</button>
               </div>
@@ -4103,7 +4103,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 </div>
 
                 <!-- VUE 1 : APPROCHE INTERACTIVE (COMPLÈTE) -->
-                <div class="screen-mode-panel" id="screenViewApproach">
+                <div class="screen-mode-panel" id="screenViewApproach" role="tabpanel" aria-labelledby="screenNavApproach" tabindex="0">
             <div class="screen-box" style="margin-bottom:10px;padding:9px 12px;background:#1e293b!important;border:2px solid #ffffff!important;box-shadow:0 0 0 1px rgba(255,255,255,0.25);"><p style="font-size:0.74rem;color:#ffffff!important;"><strong>Mode Aperçu (Écran) :</strong> synthèse des 4 angles. Pour accéder aux détails et aux schémas, cliquez sur <em>"Console interactive ↓"</em> pour y aller ou "Tout afficher" puis défilez.</p></div>
                   <div class="screen-synth-bar">
                     <div class="screen-synth-cols">
@@ -4235,7 +4235,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 </div>
 
                 <!-- VUE 2 : CV & PARCOURS -->
-                <div class="screen-mode-panel" id="screenViewCv" hidden>
+                <div class="screen-mode-panel" id="screenViewCv" role="tabpanel" aria-labelledby="screenNavCv" tabindex="0" hidden>
                   <div class="screen-grid-2">
                     <div class="screen-box">
                       <h4>Expérience & postes clés</h4>
@@ -4248,9 +4248,9 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                        </ul>
                     </div>
                     <div class="screen-box">
-                      <h4>Cible & mobilité</h4>
+                     <h4>Cible & mobilité</h4>
                       <ul style="margin-bottom: 10px;">
-                        <li><strong>Recherche :</strong> Chef de projet <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> · Chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> · Business Analyst | <span class="na-abbr" tabindex="0" data-abbr="CDI" aria-label="CDI — Contrat à Durée Indéterminée : Contrat de travail sans date de fin prévue, forme normale de la relation de travail salariée en France.">CDI</span> ou mission > 1 an | Strasbourg et environs (~10 km) | Méthode transposable à tous secteurs - postes et missions détaillés en cliquant sur le bouton « Voir ... ».</li>
+                        <li><strong>Recherche :</strong> Chef de projet <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> · Chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> · Business Analyst | <span class="na-abbr" tabindex="0" data-abbr="CDI" aria-label="CDI — Contrat à Durée Indéterminée : Contrat de travail sans date de fin prévue, forme normale de la relation de travail salariée en France.">CDI</span> ou mission > 1 an | Strasbourg et environs (~10 km) | Méthode transposable à tous secteurs · Détail complet de ma recherche et de mon périmètre en cliquant <a href="index.html#header-form" style="color: #fbbf24; text-decoration: underline; font-weight: 600;">ici</a>.</li>
                       </ul>
                       <h4 style="margin-top: 8px;">Outils & formation</h4>
                       <ul>
@@ -4267,22 +4267,25 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 </div>
 
                 <!-- VUE 3 : DÉTAILS & PROFIL -->
-                <div class="screen-mode-panel" id="screenViewDetails" hidden>
+                <div class="screen-mode-panel" id="screenViewDetails" role="tabpanel" aria-labelledby="screenNavDetails" tabindex="0" hidden>
                                     <div class="screen-grid-3">
                     <div class="screen-box">
                       <span class="screen-sub-badge" style="margin-bottom:3px;">DONNÉES & RÉFÉRENTIELS</span>
                       <h4 class="screen-box-title">Fiabilisation de grands volumes</h4>
-                      <p>Contrôles croisés, documentation de référence, ajustements avec les actuaires. Détail en page complète.</p>
+                    <p>Contrôles croisés (<span class="na-abbr" tabindex="0" data-abbr="VIN" aria-label="VIN — Vehicle Identification Number : Numéro d'identification unique à 17 caractères attribué à chaque véhicule.">VIN</span> : <span class="na-abbr" tabindex="0" data-abbr="WMI" aria-label="WMI — World Manufacturer Identifier : 3 premiers caractères du numéro de série (VIN) identifiant le constructeur et le pays de fabrication.">WMI</span>/<span class="na-abbr" tabindex="0" data-abbr="VDS" aria-label="VDS — Vehicle Descriptor Section : Caractères 4 à 9 du VIN décrivant les caractéristiques techniques du véhicule (modèle, carrosserie, motorisation).">VDS</span>/<span class="na-abbr" tabindex="0" data-abbr="VIS" aria-label="VIS — Vehicle Identifier Section : 8 derniers caractères du VIN permettant d'identifier individuellement le véhicule (année modèle, usine, numéro séquentiel).">VIS</span>), documentation de référence et ajustements avec les actuaires.</p>
+<p style="margin-top: 8px; opacity: 0.9;">Périmètre : 2 M de véhicules suivis, ~20 000 anomalies détectées.</p>
                     </div>
                     <div class="screen-box">
                       <span class="screen-sub-badge" style="margin-bottom:3px;">PARCOURS & QUALITÉ</span>
                       <h4 class="screen-box-title">Pilotage, cadrage, recette & conformité</h4>
-                      <p>Outil de recette : <span class="na-abbr" tabindex="0" data-abbr="HP ALM" aria-label="HP ALM — HP Application Lifecycle Management (ex-HP Quality Center) : Suite logicielle de gestion du cycle de vie des tests et de la recette applicative (cahiers de tests, exécution, suivi des anomalies).">HP QC/ALM</span>, Parcours web/mobile/intranet, Signature électronique, Conformité : <span class="na-abbr" tabindex="0" data-abbr="DDAC" aria-label="DDAC — Document d'Entrée en Relation / Devoir de Conseil : Document d'information remis au client en assurance pour formaliser le recueil de ses besoins et le conseil délivré.">DDAC</span>/<span class="na-abbr" tabindex="0" data-abbr="IPID" aria-label="IPID — Insurance Product Information Document : Document d'information normalisé synthétisant les garanties, exclusions, plafonds et obligations essentielles d'un contrat d'assurance.">IPID</span>/Attestations FR-EN... Détail en page complète.</p>
+                     <p>Outil de recette : <span class="na-abbr" tabindex="0" data-abbr="HP ALM" aria-label="HP ALM — HP Application Lifecycle Management (ex-HP Quality Center) : Suite logicielle de gestion du cycle de vie des tests et de la recette applicative (cahiers de tests, exécution, suivi des anomalies).">HP QC/ALM</span>, parcours web/mobile/intranet, signature électronique et conformité documentaire (<span class="na-abbr" tabindex="0" data-abbr="DDAC" aria-label="DDAC — Document d'Entrée en Relation / Devoir de Conseil : Document d'information remis au client en assurance pour formaliser le recueil de ses besoins et le conseil délivré.">DDAC</span>, <span class="na-abbr" tabindex="0" data-abbr="IPID" aria-label="IPID — Insurance Product Information Document : Document d'information normalisé synthétisant les garanties, exclusions, plafonds et obligations essentielles d'un contrat d'assurance.">IPID</span>, attestations <span class="na-abbr" tabindex="0" data-abbr="FR/EN" aria-label="FR/EN — Français / Anglais : Documentation contractuelle ou réglementaire bilingue destinée aux usages internationaux et portuaires.">FR/EN</span>, <span class="na-abbr" tabindex="0" data-abbr="Triman" aria-label="Triman — Signalétique réglementaire de tri : Logo et consignes d'information obligatoires sur les supports imprimés et emballages soumis à consigne de tri en France.">Triman</span>).</p>
+<p style="margin-top: 8px; opacity: 0.9;">Validation des règles métier et suivi des anomalies jusqu'à la mise en production.</p>
                     </div>
                     <div class="screen-box">
                       <span class="screen-sub-badge" style="margin-bottom:3px;">MÉTHODE</span>
                       <h4 class="screen-box-title">Une page structurée comme un projet</h4>
-                      <p>L'essentiel en 30 secondes, le détail si vous le souhaitez, et des contenus validés : la méthode que j'applique à vos projets.</p>
+                  <p>L'essentiel en 30 secondes, le détail à la demande et une lecture progressive selon votre besoin.</p>
+<p style="margin-top: 8px; opacity: 0.9;">La même exigence de clarté et de structuration que j'applique au cadrage de mes projets.</p>
                     </div>
                   </div>
                   <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;">
@@ -4293,7 +4296,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 </div>
 
                 <!-- VUE 4 : CONTACT -->
-                <div class="screen-mode-panel" id="screenViewContact" hidden>
+                <div class="screen-mode-panel" id="screenViewContact" role="tabpanel" aria-labelledby="screenNavContact" tabindex="0" hidden>
                   <div style="display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;flex:1 1 auto;align-items:stretch;">
                     <div class="screen-box" style="display:flex;align-items:center;justify-content:center;padding:10px;">
                       <img src="Photo_NAS.png" alt="Portrait de face de Nicola Ascenzo, Chargé d'études MOA / AMOA et cadrage métier à Strasbourg" onerror="if(this.src.indexOf('Photo_CV_Nas.jpg')===-1){this.src='Photo_CV_Nas.jpg';}" style="width:100%;height:100%;min-height:265px;max-height:330px;object-fit:cover;object-position:center 18%;border-radius:10px;display:block;" />
@@ -4582,6 +4585,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
               <div class="na-glossary-item"><strong>POC :</strong> Proof of Concept (preuve de concept / expérimentation ciblée avant généralisation).</div>
               <div class="na-glossary-item"><strong>RGPD :</strong> Règlement Général sur la Protection des Données personnelles.</div>
               <div class="na-glossary-item"><strong>VAE :</strong> Vélo à Assistance Électrique (assistance coupée au-delà de 25 km/h).</div>
+			  
             </div>
           </details>
 
@@ -4690,7 +4694,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
               <div class="cv-role-title amber-gold-title">Niveau <span class="na-abbr" tabindex="0" data-abbr="DPECF" aria-label="DPECF — Diplôme Préparatoire aux Études Comptables et Financières : Diplôme de niveau bac+2 en comptabilité et gestion, aujourd'hui remplacé par le DCG.">DPECF</span> · <span class="na-abbr" tabindex="0" data-abbr="BAC G3" aria-label="BAC G3 — Baccalauréat G3 — Techniques commerciales : Baccalauréat technologique de l'ancienne série Sciences et technologies tertiaires, option Techniques commerciales.">BAC G3</span> · <span class="na-abbr" tabindex="0" data-abbr="BEP" aria-label="BEP — Brevet d'Études Professionnelles : Diplôme professionnel de niveau CAP/BEP, ici dans la spécialité Vente Action Marchande.">BEP</span> Vente Action Marchande</div>
               <div class="cv-role-org">Parcours professionnalisant ancré dans la pratique métier</div>
               <p class="zenpaie-hover-text">
-                Solide culture gestion, de référentiels et de process, règles de tarification/production <span class="na-abbr" tabindex="0" data-abbr="IARD" aria-label="IARD — Incendie, Accidents et Risques Divers : Branche de l'assurance couvrant les biens et responsabilités (automobile, habitation, multirisques) par opposition à l'assurance de personnes/vie.">IARD</span>, cadrage fonctionnel et recette applicative.
+                Solide culture de gestion, de référentiels et de process, règles de tarification/production <span class="na-abbr" tabindex="0" data-abbr="IARD" aria-label="IARD — Incendie, Accidents et Risques Divers : Branche de l'assurance couvrant les biens et responsabilités (automobile, habitation, multirisques) par opposition à l'assurance de personnes/vie.">IARD</span>, cadrage fonctionnel et recette applicative.
               </p>
             </div>
           </article>
@@ -4709,8 +4713,8 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                     <li><strong>Vélo / <span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> :</strong> parcours de devis et souscription à fluidifier et fiabiliser.</li>
                     <li><strong>Véhicules haut de gamme :</strong> appels systématiques vers le Siège pour des seuils de valeur acceptés de toute manière.</li>
                   </ul>
-                  <strong>Action :</strong> cadrage d'un parcours Vélo/<span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> en 3 panels (2 pages devis, 1 page souscription) avec combo box intuitive (+ 800 marques) et date d'effet calculée automatiquement selon la date d'achat ; analyse, à la demande du métier, du niveau d'antivol ouvrant droit à la garantie vol, avec comparatif d'offres et critères retenus (ABUS sécurité 10 ou supérieur, <span class="na-abbr" tabindex="0" data-abbr="ART" aria-label="ART — Stichting ART : Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles).">ART</span> catégorie 2 ou supérieure, <span class="na-abbr" tabindex="0" data-abbr="FUB" aria-label="FUB — Fédération française des Usagers de la Bicyclette : Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues ».">FUB</span> 2 roues ou supérieur, <span class="na-abbr" tabindex="0" data-abbr="Sold Secure" aria-label="Sold Secure — Sold Secure : Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold).">Sold Secure</span> Silver ou Gold, <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>) ; révision du seuil d'accord véhicules haut de gamme, règles, spécifications et recette (web, mobile, intranet).<br>
-                  <strong>Résultat :</strong> jusqu'à −30 % de délai sur les deux sujets combinés ; garantie vol accordée aux vélos protégés par un antivol conforme aux critères.
+                  <strong>Action :</strong> cadrage d'un parcours Vélo/<span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> en 3 panels (2 pages devis, 1 page souscription) avec combo box intuitive (+ 800 marques) et date d'effet calculée automatiquement selon la date d'achat ; analyse comparative des solutions antivol et définition des critères de sécurité à prendre en compte, en s'appuyant sur les référentiels reconnus (ABUS, <span class="na-abbr" tabindex="0" data-abbr="ART" aria-label="ART — Stichting ART : Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles).">ART</span>, <span class="na-abbr" tabindex="0" data-abbr="FUB" aria-label="FUB — Fédération française des Usagers de la Bicyclette : Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues ».">FUB</span>, <span class="na-abbr" tabindex="0" data-abbr="Sold Secure" aria-label="Sold Secure — Sold Secure : Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold).">Sold Secure</span>, <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>)<span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>) ; révision du seuil d'accord véhicules haut de gamme, règles, spécifications et recette (web, mobile, intranet).<br>
+                  <strong>Résultat :</strong> jusqu'à -30 % de délai sur les deux sujets combinés ; garantie vol accordée aux vélos protégés par un antivol conforme aux critères.
                 </div>
               </div>
               <div class="cv-role-item" style="border-bottom: 0; padding-bottom: 0; margin-bottom: 0;">
@@ -4950,16 +4954,11 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
 
         // Bouton "Tout afficher"
         const expandableSections = document.getElementById("details-complets");
-        const toggleAllBtn = document.getElementById("toggleAllBtn");
         const revealAllLinks = document.querySelectorAll("[data-reveal-all-link]");
 
         const setAllSectionsVisible = (show, scrollTarget) => {
           if (!expandableSections) return;
           expandableSections.classList.toggle("all-shown", show);
-          if (toggleAllBtn) {
-            toggleAllBtn.setAttribute("aria-expanded", String(show));
-            toggleAllBtn.textContent = show ? "Réduire la vue" : "Tout afficher";
-          }
           if (show && scrollTarget) {
             scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
           }
@@ -4973,16 +4972,11 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           window.scrollTo({ top: offsetPosition, behavior: "smooth" });
         };
 
-        const heroToutAfficherBtn = document.getElementById("heroToutAfficherBtn");
         const screenToutAfficherBtn = document.getElementById("screenToutAfficherBtn");
         const heroScrollNotice = document.getElementById("heroScrollNotice");
 
         const syncAllButtons = (show) => {
           const label = show ? "Réduire l'affichage" : "Tout afficher";
-          if (heroToutAfficherBtn) {
-            heroToutAfficherBtn.setAttribute("aria-expanded", String(show));
-            heroToutAfficherBtn.textContent = label;
-          }
           if (screenToutAfficherBtn) {
             screenToutAfficherBtn.setAttribute("aria-expanded", String(show));
             screenToutAfficherBtn.textContent = show ? "▲ Réduire" : "▼ Tout afficher";
@@ -5048,29 +5042,10 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           wrappedSetAll(nextOpen, null);
         };
 
-        if (heroToutAfficherBtn) {
-          heroToutAfficherBtn.addEventListener("click", handleToutAfficherClick);
-        }
         if (screenToutAfficherBtn) {
           screenToutAfficherBtn.addEventListener("click", handleToutAfficherClick);
         }
 
-        if (toggleAllBtn) {
-          toggleAllBtn.addEventListener("click", () => {
-            if (!expandableSections) return;
-            const currentlyOpen = expandableSections.classList.contains("all-shown");
-            const nextOpen = !currentlyOpen;
-            wrappedSetAll(nextOpen, null);
-            if (nextOpen) {
-              requestAnimationFrame(() => {
-                setTimeout(() => scrollWithHeaderOffset(expandableSections), 50);
-              });
-            } else {
-              const consoleSection = document.getElementById("console");
-              if (consoleSection) scrollWithHeaderOffset(consoleSection);
-            }
-          });
-        }
 
         revealAllLinks.forEach((lnk) => {
           lnk.addEventListener("click", () => {
@@ -5740,7 +5715,11 @@ if (screenGoConsoleBtn) {
       "Sold Secure": { title: "Sold Secure", desc: "Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold)." },
       "FUB": { title: "Fédération française des Usagers de la Bicyclette", desc: "Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues »." },
       "ART": { title: "Stichting ART", desc: "Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles)." },
-      "IT": { title: "Information Technology / Systèmes d'information", desc: "Équipes et solutions techniques, informatiques et applicatives assurant la conception et l'exploitation des systèmes." }
+      "IT": { title: "Information Technology / Systèmes d'information", desc: "Équipes et solutions techniques, informatiques et applicatives assurant la conception et l'exploitation des systèmes." },
+      "VIN": { title: "Vehicle Identification Number", desc: "Numéro d'identification unique à 17 caractères attribué à chaque véhicule." },
+      "WMI": { title: "World Manufacturer Identifier", desc: "3 premiers caractères du VIN identifiant le constructeur et le pays de fabrication." },
+      "VDS": { title: "Vehicle Descriptor Section", desc: "Caractères 4 à 9 du VIN décrivant les caractéristiques techniques du véhicule." },
+      "VIS": { title: "Vehicle Identifier Section", desc: "8 derniers caractères du VIN identifiant individuellement le véhicule." }
     };
 
     const pop = document.getElementById("naTooltipPopover");
