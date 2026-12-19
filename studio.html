@@ -1268,13 +1268,13 @@
     }
 
     .compare-col.without {
-      background: #fdf6f4;
-      border-color: rgba(180, 75, 45, 0.22);
+      background: #33415C;
+      border-color: #33415C;
     }
 
     .compare-col.with {
-      background: #f9b710;
-      border-color: rgba(28, 42, 89, 0.28);
+      background: #1F5450;
+      border-color: #1F5450;
     }
 
     .compare-col h4 {
@@ -1290,6 +1290,17 @@
       gap: 7px;
       font-size: 0.89rem;
       color: var(--ink-dark);
+    }
+
+    .compare-col h4 {
+      color: #fcd34d;
+    }
+
+    .compare-col.without ul,
+    .compare-col.without li,
+    .compare-col.with ul,
+    .compare-col.with li {
+      color: #EAF0FF;
     }
 
     .panel-footer {
@@ -1898,9 +1909,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--bg-dark);
-      color: #6ee7b7;
-      border: 1px solid rgba(110, 231, 183, 0.35);
+      background: #142238;
+      color: #f1f5f9;
+      border: 1px solid rgba(242, 185, 12, 0.6);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -1915,8 +1926,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
       flex-shrink: 0;
     }
 
@@ -1936,6 +1947,45 @@
     .zenpaie-hover-text li:hover {
       text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
       color: #1d6fa5 !important;
+    }
+
+    /* Les libellés en gras du CV restent noirs au survol du texte explicatif */
+    #parcours-cv .cv-role-item > ul.zenpaie-hover-text li:hover > strong,
+    #realisations-concretes .zenpaie-hover-text strong {
+      color: var(--ink-dark) !important;
+      -webkit-text-fill-color: var(--ink-dark);
+      text-shadow: none !important;
+    }
+
+    /* Cartes « mini-box » : les libellés en gras restent noirs au survol */
+    .mini-box .zenpaie-hover-text strong,
+    .mini-box .zenpaie-hover-text li:hover > strong {
+      color: var(--ink-dark) !important;
+      -webkit-text-fill-color: var(--ink-dark);
+      text-shadow: none !important;
+    }
+
+    /* Réalisations concrètes : le survol (gras + bleu) ne touche que la phrase survolée */
+    .zp-line { transition: color 0.2s var(--ease); }
+    .zp-line:hover {
+      text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
+      color: #1d6fa5 !important;
+    }
+    #realisations-concretes .zp-line strong {
+      color: var(--ink-dark) !important;
+      -webkit-text-fill-color: var(--ink-dark);
+      text-shadow: none !important;
+    }
+
+    /* Survol en jaune (même jaune que « Recherche » dans Cible & mobilité) sur les cartes sombres */
+    .compare-col .zenpaie-hover-text:hover,
+    .compare-col .zenpaie-hover-text li:hover,
+    .compare-col li:hover,
+    .screen-box .zenpaie-hover-text:hover,
+    .screen-box .zenpaie-hover-text li:hover,
+    .quick-brief-item .zenpaie-hover-text:hover,
+    .quick-brief-item .zenpaie-hover-text li:hover {
+      color: #fef08a !important;
     }
 
     /* Texte jaune dans les bandeaux/capsules de la console interactive */
@@ -1975,6 +2025,14 @@
     }
 
     .lavender-hover-text:hover {
+      text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
+      color: #e4e2ff !important;
+    }
+
+    /* Carte « Méthode » : le survol (gras + lavande claire) ne touche que la ligne survolée */
+    .lavender-base { color: #c7c3ff !important; }
+    .lh-line { transition: color 0.2s var(--ease); }
+    .lh-line:hover {
       text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
       color: #e4e2ff !important;
     }
@@ -2438,11 +2496,11 @@
     }
 
     .screen-box-bad {
-      border-color: rgba(255, 123, 97, 0.35);
+      border-color: rgba(100, 120, 158, 0.35);
     }
 
     .screen-box-good {
-      border-color: rgba(249, 183, 16, 0.4);
+      border-color: rgba(78, 140, 132, 0.4);
     }
 
     .screen-box h4 {
@@ -2977,6 +3035,19 @@
     }
 
     .section-dark .section-back-top-btn:hover {
+      background: rgba(249, 183, 16, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Bandeau de contact final (fond sombre) : même survol doré que dans les autres sections */
+    .bottom-cta-strip .section-back-top-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1.5px solid rgba(249, 183, 16, 0.45);
+    }
+
+    .bottom-cta-strip .section-back-top-btn:hover {
       background: rgba(249, 183, 16, 0.16);
       border-color: var(--accent);
       color: var(--accent);
@@ -3670,8 +3741,8 @@ html body .laptop-screen .screen-photo-card,html body .laptop-screen .screen-box
 html body .laptop-screen .screen-transposability-banner,html body .laptop-screen .screen-gov-box,html body .laptop-screen .screen-kpi-tile{
   background:#1e3a8a!important;border:1px solid #3b5bb5!important;color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.28)!important}
 html body .laptop-screen .screen-panel-dark{background:#14213f!important;border:1px solid #334155!important;box-shadow:0 8px 20px rgba(0,0,0,.3)!important}
-html body .laptop-screen .screen-box-bad{background:#3a1119!important;border-color:#fca5a5!important}
-html body .laptop-screen .screen-box-good{background:#0d3a20!important;border-color:#86efac!important}
+html body .laptop-screen .screen-box-bad{background:#33415C!important;border-color:#64789E!important}
+html body .laptop-screen .screen-box-good{background:#1F5450!important;border-color:#4E8C84!important}
 
 /* Textes : blanc, titres bleu clair */
 html body .laptop-screen .screen-embedded-host p,html body .laptop-screen .screen-embedded-host li,html body .laptop-screen .screen-box p,html body .laptop-screen .screen-box li,
@@ -3704,14 +3775,14 @@ html body .laptop-screen .screen-sub-badge{display:inline-block;background:#ffff
 html body .laptop-screen #screenViewCv .screen-box strong{color:#fef08a!important;font-weight:400!important}
 html body .laptop-screen #screenViewCv .screen-box li:hover,html body .laptop-screen #screenViewCv .screen-box p:hover{color:#ffffff!important;font-weight:400!important}
 /* Cartes Sans / Avec cadrage : rouge et vert pastel, texte sombre */
-html body .laptop-screen .screen-box.screen-box-bad{background:#fee2e2!important;border:1px solid #fca5a5!important}
-html body .laptop-screen .screen-box.screen-box-good{background:#dcfce7!important;border:1px solid #86efac!important}
+html body .laptop-screen .screen-box.screen-box-bad{background:#33415C!important;border:1px solid #64789E!important}
+html body .laptop-screen .screen-box.screen-box-good{background:#1F5450!important;border:1px solid #4E8C84!important}
 html body .laptop-screen .screen-box.screen-box-bad p,html body .laptop-screen .screen-box.screen-box-bad li,html body .laptop-screen .screen-box.screen-box-bad strong,
-html body .laptop-screen .screen-box.screen-box-bad li:hover,html body .laptop-screen .screen-box.screen-box-bad p:hover,
+html body .laptop-screen .screen-box.screen-box-bad li:hover,html body .laptop-screen .screen-box.screen-box-bad p:hover{color:#E9EEFA!important}
 html body .laptop-screen .screen-box.screen-box-good p,html body .laptop-screen .screen-box.screen-box-good li,html body .laptop-screen .screen-box.screen-box-good strong,
-html body .laptop-screen .screen-box.screen-box-good li:hover,html body .laptop-screen .screen-box.screen-box-good p:hover{color:#0f172a!important}
-html body .laptop-screen #screenViewApproach .screen-box.screen-box-bad h4{color:#7f1d1d!important;border-bottom-color:rgba(127,29,29,.4)!important}
-html body .laptop-screen #screenViewApproach .screen-box.screen-box-good h4{color:#14532d!important;border-bottom-color:rgba(20,83,45,.4)!important}
+html body .laptop-screen .screen-box.screen-box-good li:hover,html body .laptop-screen .screen-box.screen-box-good p:hover{color:#E0F4F1!important}
+html body .laptop-screen #screenViewApproach .screen-box.screen-box-bad h4{color:#fcd34d!important;border-bottom-color:rgba(252,211,77,.4)!important}
+html body .laptop-screen #screenViewApproach .screen-box.screen-box-good h4{color:#fcd34d!important;border-bottom-color:rgba(252,211,77,.4)!important}
 /* Citation */
 html body .laptop-screen .screen-quote-vignette{background:#1e3a8a!important;border:1.5px solid #3b5bb5!important;box-shadow:0 6px 16px rgba(0,0,0,.28)!important}
 html body .laptop-screen .screen-quote-vignette blockquote{color:#fff!important}
@@ -3763,8 +3834,8 @@ html body .laptop-screen .screen-btn-dark:hover,html body .laptop-screen .screen
 
 /* Badge de disponibilité compact, centré sous le nom, sans agrandir la barre */
 .screen-brand-stack{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0}
-.screen-avail-mini{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(110,231,183,.35);border-radius:999px;padding:1px 9px 1px 7px;font-size:.64rem;font-weight:700;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
-.screen-avail-mini-dot{width:5px;height:5px;border-radius:50%;background:#10b981;box-shadow:0 0 6px rgba(16,185,129,.75);flex-shrink:0}
+.screen-avail-mini{display:inline-flex;align-items:center;gap:5px;background:#142238;color:#f1f5f9;border:1px solid rgba(242,185,12,.6);border-radius:999px;padding:1px 9px 1px 7px;font-size:.64rem;font-weight:700;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
+.screen-avail-mini-dot{width:5px;height:5px;border-radius:50%;background:#34d399;box-shadow:0 0 6px rgba(52,211,153,.8);flex-shrink:0}
 html body .laptop-screen .screen-topbar{padding-top:9px!important;padding-bottom:9px!important}
 html body .laptop-screen .screen-topbar .screen-nav{gap:10px!important}
 html body .laptop-screen .screen-topbar .screen-nav-btn{padding:3px 12px!important;font-size:.76rem!important;border-width:1.5px!important;line-height:1.3!important}
@@ -4038,7 +4109,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                 </button>
                 <span class="screen-avail-mini" role="status"><span class="screen-avail-mini-dot" aria-hidden="true"></span>Disponible - Poste salarié</span>
                 </div>
-                <nav class="screen-nav" aria-label="Sommaire dans l'écran" role="tablist" aria-orientation="horizontal" style="flex-wrap:nowrap;">
+                <nav class="screen-nav" role="tablist" aria-label="Sommaire dans l'écran" aria-orientation="horizontal" style="flex-wrap:nowrap;">
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="0" data-screen-mode="approach" id="screenNavApproach" aria-controls="screenViewApproach" style="white-space:nowrap;">Approche interactive</button>
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="cv" id="screenNavCv" aria-controls="screenViewCv" style="white-space:nowrap;">CV & Parcours</button>
                   <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-mode="details" id="screenNavDetails" aria-controls="screenViewDetails" style="white-space:nowrap;">Détails & Profil</button>
@@ -4202,7 +4273,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                       </div>
                     </div>
                     <div class="screen-transposability-banner">
-                      <p><strong>Transposabilité :</strong> ce qui change selon le secteur, c'est le vocabulaire et le produit ; ce qui reste : l'écoute terrain, la formalisation des règles de gestion, l'anticipation des cas limites, la fiabilisation des référentiels et la recette avant mise en production.</p>
+                      <p><strong>Transposabilité :</strong> ce qui change selon le secteur, c'est le vocabulaire et le produit ; ce qui reste : la méthode, le cadrage et la qualité.</p>
                       <button type="button" class="screen-exchange-btn" data-open-contact data-subject="Projet / Parcours">Échanger sur ce sujet</button>
                     </div>
                   </div>
@@ -4266,7 +4337,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                       </div>
                       <div class="screen-box screen-box-good">
                         <h4>Réflexe en 4 temps</h4>
-                        <ul>
+                        <ul style="list-style:none;padding-left:0;">
                           <li>1. Localiser où et pourquoi l'écart apparaît</li>
                           <li>2. Distinguer l'origine (technique, règle, process, décision)</li>
                           <li>3. Faire corriger au bon niveau</li>
@@ -4463,7 +4534,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
           <!-- Onglet 1 : Selon votre besoin -->
           <div class="tab-panel active" id="panel-besoin" role="tabpanel" aria-labelledby="tab-panel-besoin" tabindex="0">
             <p class="need-guide-heading">Quel est votre sujet ?</p>
-            <div class="need-selector" role="group" aria-label="Choisir un besoin">
+            <div class="need-selector" role="radiogroup" aria-label="Choisir un besoin">
               <button type="button" class="need-pill active" data-need="projet">Projet / Parcours SI <span class="need-see-more">Voir →</span></button>
               <button type="button" class="need-pill" data-need="donnees">Fiabilisation de données <span class="need-see-more">Voir →</span></button>
               <button type="button" class="need-pill" data-need="conformite">Conformité & Documents <span class="need-see-more">Voir →</span></button>
@@ -4489,7 +4560,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
             </div>
 
             <div class="transversal-note">
-              <span class="zenpaie-hover-text"><strong>Transposabilité :</strong> ce qui change selon le secteur, c'est le vocabulaire et le produit ; ce qui reste : l'écoute terrain, la formalisation des règles de gestion, l'anticipation des cas limites, la fiabilisation des référentiels et la recette avant mise en production.</span>
+              <span class="zenpaie-hover-text"><strong>Transposabilité :</strong> ce qui change selon le secteur, c'est le vocabulaire et le produit ; ce qui reste : la méthode, le cadrage et la qualité.</span>
               <button type="button" class="btn btn-accent" data-open-contact data-subject="Projet / Parcours">Échanger sur ce sujet</button>
             </div>
           </div>
@@ -4773,32 +4844,32 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
               <div class="cv-role-item" style="border-bottom: 0; padding-bottom: 0; margin-bottom: 0;">
                 <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Parcours & règles</span>
                 <div class="cv-role-title amber-gold-title">Parcours Vélo/<span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> & véhicules haut de gamme</div>
-                <div class="zenpaie-hover-text" style="margin-top: 6px; font-size: 0.88rem; color: var(--ink-dark-muted); line-height: 1.52;">
+                <div style="margin-top: 6px; font-size: 0.88rem; color: var(--ink-dark-muted); line-height: 1.52;">
                   <strong>Problème :</strong>
                   <ul style="margin: 4px 0 6px; padding-left: 18px; display: grid; gap: 3px;">
-                    <li><strong>Vélo / <span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> :</strong> parcours de devis et souscription à fluidifier et fiabiliser.</li>
-                    <li><strong>Véhicules haut de gamme :</strong> appels systématiques vers le Siège pour des seuils de valeur acceptés de toute manière.</li>
+                    <li class="zp-line"><strong>Vélo / <span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> :</strong> parcours de devis et souscription à fluidifier et fiabiliser.</li>
+                    <li class="zp-line"><strong>Véhicules haut de gamme :</strong> appels systématiques vers le Siège pour des seuils de valeur acceptés de toute manière.</li>
                   </ul>
-                  <strong>Action :</strong> cadrage d'un parcours Vélo/<span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> en 3 panels (2 pages devis, 1 page souscription) avec combo box intuitive (+ 800 marques) et date d'effet calculée automatiquement selon la date d'achat ; analyse comparative des solutions antivol et définition des critères de sécurité à prendre en compte, en s'appuyant sur les référentiels reconnus (ABUS, <span class="na-abbr" tabindex="0" data-abbr="ART" aria-label="ART — Stichting ART : Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles).">ART</span>, <span class="na-abbr" tabindex="0" data-abbr="FUB" aria-label="FUB — Fédération française des Usagers de la Bicyclette : Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues ».">FUB</span>, <span class="na-abbr" tabindex="0" data-abbr="Sold Secure" aria-label="Sold Secure — Sold Secure : Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold).">Sold Secure</span>, <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>)<span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires."> ; révision du seuil d'accord véhicules haut de gamme, règles, spécifications et recette (web, mobile, intranet).<br>
-                  <strong>Résultat :</strong> jusqu'à -30 % de délai sur les deux sujets combinés ; garantie vol accordée aux vélos protégés par un antivol conforme aux critères.
+                  <span class="zp-line"><strong>Action :</strong> cadrage d'un parcours Vélo/<span class="na-abbr" tabindex="0" data-abbr="VAE" aria-label="VAE — Vélo à Assistance Électrique : Bicyclette équipée d'un moteur électrique auxiliaire d'appoint dont l'assistance se coupe au-delà de 25 km/h.">VAE</span> en 3 panels (2 pages devis, 1 page souscription) avec combo box intuitive (+ 800 marques) et date d'effet calculée automatiquement selon la date d'achat ; analyse comparative des solutions antivol et définition des critères de sécurité à prendre en compte, en s'appuyant sur les référentiels reconnus (ABUS, <span class="na-abbr" tabindex="0" data-abbr="ART" aria-label="ART — Stichting ART : Fondation néerlandaise qui classe les antivols par catégories de sécurité (de 1 à 5 étoiles).">ART</span>, <span class="na-abbr" tabindex="0" data-abbr="FUB" aria-label="FUB — Fédération française des Usagers de la Bicyclette : Délivre le label « Antivol homologué FUB », décliné en niveaux « 1 roue » et « 2 roues ».">FUB</span>, <span class="na-abbr" tabindex="0" data-abbr="Sold Secure" aria-label="Sold Secure — Sold Secure : Organisme britannique qui certifie la résistance des antivols (niveaux Bronze, Silver, Gold).">Sold Secure</span>, <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>) ; révision du seuil d'accord véhicules haut de gamme, règles, spécifications et recette (web, mobile, intranet).</span><br>
+                  <span class="zp-line"><strong>Résultat :</strong> jusqu'à -30 % de délai sur les deux sujets combinés ; garantie vol accordée aux vélos protégés par un antivol conforme aux critères.</span>
                 </div>
               </div>
               <div class="cv-role-item" style="border-bottom: 0; padding-bottom: 0; margin-bottom: 0;">
                 <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Recette, gouvernance & multi-pays</span>
                 <div class="cv-role-title amber-gold-title">Recette multi-pays</div>
-                <p class="zenpaie-hover-text" style="margin-top: 4px;"><strong>Problème :</strong> offres à valider en France et à l'international.<br><strong>Action :</strong> cahiers de recette et suivi des anomalies (<span class="na-abbr" tabindex="0" data-abbr="HP ALM" aria-label="HP ALM — HP Application Lifecycle Management (ex-HP Quality Center) : Suite logicielle de gestion du cycle de vie des tests et de la recette applicative (cahiers de tests, exécution, suivi des anomalies).">HP ALM</span>).<br><strong>Résultat :</strong> coordination avec les équipes métier et SI (Belgique, Italie, Espagne).</p>
+                <p style="margin-top: 4px;"><span class="zp-line"><strong>Problème :</strong> offres à valider en France et à l'international.</span><br><span class="zp-line"><strong>Action :</strong> cahiers de recette et suivi des anomalies (<span class="na-abbr" tabindex="0" data-abbr="HP ALM" aria-label="HP ALM — HP Application Lifecycle Management (ex-HP Quality Center) : Suite logicielle de gestion du cycle de vie des tests et de la recette applicative (cahiers de tests, exécution, suivi des anomalies).">HP ALM</span>).</span><br><span class="zp-line"><strong>Résultat :</strong> coordination avec les équipes métier et SI (Belgique, Italie, Espagne).</span></p>
               </div>
             </div>
             <div class="realisations-col">
               <div class="cv-role-item" style="border-bottom: 0; padding-bottom: 0; margin-bottom: 0;">
                 <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Données & référentiels</span>
                 <div class="cv-role-title amber-gold-title">Référentiel véhicules (<span class="na-abbr" tabindex="0" data-abbr="FVA" aria-label="FVA — Fichier des Véhicules Assurés : Fichier national de référence recensant les véhicules immatriculés et leur couverture d'assurance responsabilité civile.">FVA</span> / <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>)</div>
-                <p class="zenpaie-hover-text" style="margin-top: 4px;"><strong>Problème :</strong> écarts et risques de perte d'historique.<br><strong>Action :</strong> base de contrôle croisée et règles par type d'alerte.<br><strong>Résultat :</strong> 95 % du parc fiabilisé sur 2 millions de véhicules.</p>
+                <p style="margin-top: 4px;"><span class="zp-line"><strong>Problème :</strong> écarts et risques de perte d'historique.</span><br><span class="zp-line"><strong>Action :</strong> base de contrôle croisée et règles par type d'alerte.</span><br><span class="zp-line"><strong>Résultat :</strong> 95 % du parc fiabilisé sur 2 millions de véhicules.</span></p>
               </div>
               <div class="cv-role-item" style="border-bottom: 0; padding-bottom: 0; margin-bottom: 0;">
                 <span class="cv-role-period" style="color:#1e40af;-webkit-text-fill-color:#1e40af;font-weight:800;">Conformité, éditique & reporting</span>
                 <div class="cv-role-title amber-gold-title">Éditique et conformité</div>
-                <p class="zenpaie-hover-text" style="margin-top: 4px;"><strong>Problème :</strong> décliner les exigences métier dans les documents et les parcours.<br><strong>Action :</strong> mise en œuvre après cadrage juridique et suivi des contrôles.<br><strong>Résultat :</strong> <span class="na-abbr" tabindex="0" data-abbr="Triman" aria-label="Triman — Signalétique de tri Triman : Marquage environnemental européen/français indiquant qu'un produit ou emballage relève d'une consigne de tri ou d'une filière de recyclage.">Triman</span> mis en place sur tous les courriers.<br><strong>Vigilance en recette :</strong> à 4 jours de la mise en production, anomalie repérée sur un document marketing client : version destinée à l'imprimeur (quadrichromie) diffusée en dématérialisé ; version corrigée avant la mise en production.</p>
+                <p style="margin-top: 4px;"><span class="zp-line"><strong>Problème :</strong> décliner les exigences métier dans les documents et les parcours.</span><br><span class="zp-line"><strong>Action :</strong> mise en œuvre après cadrage juridique et suivi des contrôles.</span><br><span class="zp-line"><strong>Résultat :</strong> <span class="na-abbr" tabindex="0" data-abbr="Triman" aria-label="Triman — Signalétique de tri Triman : Marquage environnemental européen/français indiquant qu'un produit ou emballage relève d'une consigne de tri ou d'une filière de recyclage.">Triman</span> mis en place sur tous les courriers.</span><br><span class="zp-line"><strong>Vigilance en recette :</strong> à 4 jours de la mise en production, anomalie repérée sur un document marketing client : version destinée à l'imprimeur (quadrichromie) diffusée en dématérialisé ; version corrigée avant la mise en production.</span></p>
               </div>
             </div>
           </div>
@@ -4859,7 +4930,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
             <article class="bento-card span-4">
               <span class="bento-tag">Méthode</span>
               <h3>Cette page, cadrée comme une mission <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span></h3>
-              <p class="lavender-hover-text"><strong>Besoin :</strong> être compris vite par un recruteur.<br><strong>Réponse :</strong> synthèse en 30 secondes et lecture détaillée au choix.<br><strong>Méthode :</strong> versions successives, retours, corrections et contrôles.</p>
+              <p class="lavender-base"><span class="lh-line"><strong>Besoin :</strong> être compris vite par un recruteur.</span><br><span class="lh-line"><strong>Réponse :</strong> synthèse en 30 secondes et lecture détaillée au choix.</span><br><span class="lh-line"><strong>Méthode :</strong> versions successives, retours, corrections et contrôles.</span></p>
             </article>
           </div>
           <div style="margin-top:24px;display:flex;justify-content:flex-end;">
