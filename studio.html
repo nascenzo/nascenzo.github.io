@@ -1965,6 +1965,32 @@
       text-shadow: none !important;
     }
 
+    /* Tuiles « Quand ça coince » en version sombre (mêmes couleurs que l'aperçu écran) ; survol : gras blanc */
+    .mini-box.mini-box-bad { background: #33415C; border-color: #64789E; }
+    .mini-box.mini-box-good { background: #1F5450; border-color: #4E8C84; }
+    .mini-box.mini-box-dark h4 { color: #fcd34d; }
+    .mini-box.mini-box-dark li,
+    .mini-box.mini-box-dark ul,
+    .mini-box.mini-box-dark ol { color: #E0F4F1; }
+    /* Le survol ne doit toucher que la ligne (li), pas toute la liste */
+    .mini-box > ul.zenpaie-hover-text:hover,
+    .mini-box > ol.zenpaie-hover-text:hover { text-shadow: none !important; }
+    .mini-box.mini-box-dark > ul.zenpaie-hover-text:hover,
+    .mini-box.mini-box-dark > ol.zenpaie-hover-text:hover { color: #E0F4F1 !important; }
+    .mini-box.mini-box-dark .zenpaie-hover-text strong,
+    .mini-box.mini-box-dark .zenpaie-hover-text li:hover > strong {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+      text-shadow: none !important;
+    }
+    .mini-box.mini-box-dark .zenpaie-hover-text li:hover {
+      color: #ffffff !important;
+      text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor;
+    }
+    .mini-box.mini-box-dark .zenpaie-hover-text li:hover > strong {
+      text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor !important;
+    }
+
     /* Réalisations concrètes : le survol (gras + bleu) ne touche que la phrase survolée */
     .zp-line { transition: color 0.2s var(--ease); }
     .zp-line:hover {
@@ -3296,6 +3322,31 @@
       }
     }
 
+    /* Clavier réaliste : touches nommées (AZERTY + pavé numérique), les lettres N I C O L A et les chiffres restent pilotés par le script du compteur */
+    .keys { background: linear-gradient(#2b4c82, #172c55) !important; }
+    .kr i {
+      background: linear-gradient(#17284c, #0c1731) !important;
+      border: 1px solid rgba(110, 170, 230, .5) !important;
+      color: #9dbbdc !important;
+      font: italic 700 8px/11px Arial, sans-serif !important;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      letter-spacing: .02em;
+      box-shadow: 0 2px 0 #050813 !important;
+    }
+    .kr i.g { color: #d9a21a !important; border-color: rgba(249, 183, 16, .5) !important; background: linear-gradient(#2b2410, #171207) !important; }
+    /* Les touches N I C O L A et le pavé numérique ont le même aspect que les autres au repos ; gras et lumière seulement quand elles sont allumées */
+    .kr i.lit.on {
+      background: #8cc4ec !important;
+      border-color: #bfe0f7 !important;
+      color: #071428 !important;
+      font: normal 900 11px/11px Arial, sans-serif !important;
+      box-shadow: 0 0 7px 3px #7ab8e6, 0 0 22px 7px rgba(70, 140, 200, .75) !important;
+    }
+    /* Taille d'origine du clavier ; réduit seulement sur écrans étroits pour ne jamais couper les touches */
+    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.9) !important; } }
+
     .pad {
       flex: 1;
       width: 34%;
@@ -4141,7 +4192,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 
                 <details class="screen-quote-vignette screen-quote-dropdown" aria-label="Citation de Nicolas Boileau">
                   <summary class="screen-quote-summary">
-				    <span class="q-name" tabindex="0" style="color: #c4b5fd !important;">Citation de Nicolas Boileau</span>
+				    <span class="q-name" tabindex="0" style="color: #E0DCF2 !important;">Citation de Nicolas Boileau</span>
                     <span class="screen-quote-arrow" aria-hidden="true" style="color: #f9b710 !important;">▾</span>
                   </summary>
                   <div class="screen-quote-dropdown-body">
@@ -4452,7 +4503,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
               </div>
             </div>
           </div>
-          <div class="deck-wrap" aria-hidden="true"><div class="deck"><div class="keys"><div class="kb-main"><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1.7"></i></div><div class="kr"><i style="flex:1.6"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1.1"></i></div><div class="kr"><i style="flex:1.9"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1.9"></i></div><div class="kr"><i style="flex:2.4"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:2.4"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1.3"></i><i style="flex:6"></i><i style="flex:1.3"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div></div><div class="kb-numpad"><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><div class="kr"><i style="flex:2.1"></i><i style="flex:1"></i><i style="flex:1"></i></div></div></div><div class="pad"></div></div><div class="lip"></div><div class="laptop-base" aria-hidden="true"></div>
+          <div class="deck-wrap" aria-hidden="true"><div class="deck"><div class="keys"><div class="kb-main"><div class="kr"><i class="g" style="flex:1">ESC</i><i style="flex:1">F1</i><i style="flex:1">F2</i><i style="flex:1">F3</i><i style="flex:1">F4</i><i style="flex:1">F5</i><i style="flex:1">F6</i><i style="flex:1">F7</i><i style="flex:1">F8</i><i style="flex:1">F9</i><i style="flex:1">F10</i><i style="flex:1">F11</i><i style="flex:1">F12</i><i style="flex:1">DEL</i></div><div class="kr"><i style="flex:1">²</i><i style="flex:1">1</i><i style="flex:1">2</i><i style="flex:1">3</i><i style="flex:1">4</i><i style="flex:1">5</i><i style="flex:1">6</i><i style="flex:1">7</i><i style="flex:1">8</i><i style="flex:1">9</i><i style="flex:1">0</i><i style="flex:1">°</i><i style="flex:1">+</i><i style="flex:1.7">←</i></div><div class="kr"><i style="flex:1.6">TAB</i><i style="flex:1">A</i><i style="flex:1">Z</i><i style="flex:1">E</i><i style="flex:1">R</i><i style="flex:1">T</i><i style="flex:1">Y</i><i style="flex:1">U</i><i style="flex:1">I</i><i style="flex:1">O</i><i style="flex:1">P</i><i style="flex:1">^</i><i style="flex:1">$</i><i class="g" style="flex:1.1">↵</i></div><div class="kr"><i style="flex:1.9">MAJ</i><i style="flex:1">Q</i><i style="flex:1">S</i><i style="flex:1">D</i><i style="flex:1">F</i><i style="flex:1">G</i><i style="flex:1">H</i><i style="flex:1">J</i><i style="flex:1">K</i><i style="flex:1">L</i><i style="flex:1">M</i><i style="flex:1">%</i><i style="flex:1.9">µ</i></div><div class="kr"><i style="flex:2.4">SHIFT</i><i style="flex:1">W</i><i style="flex:1">X</i><i style="flex:1">C</i><i style="flex:1">V</i><i style="flex:1">B</i><i style="flex:1">N</i><i style="flex:1">,</i><i style="flex:1">;</i><i style="flex:1">:</i><i style="flex:1">!</i><i style="flex:2.4">SHIFT</i></div><div class="kr"><i style="flex:1">CTRL</i><i style="flex:1">FN</i><i style="flex:1">WIN</i><i style="flex:1.3">ALT</i><i style="flex:6">ESPACE</i><i style="flex:1.3">ALTGR</i><i style="flex:1">CTRL</i><i class="g" style="flex:1">◄</i><i style="flex:1">▲▼</i><i class="g" style="flex:1">►</i></div></div><div class="kb-numpad"><div class="kr"><i style="flex:1">HOME</i><i style="flex:1">END</i><i style="flex:1">PGUP</i><i style="flex:1">PGDN</i></div><div class="kr"><i style="flex:1">NUM</i><i style="flex:1">/</i><i style="flex:1">*</i><i style="flex:1">-</i></div><div class="kr"><i style="flex:1">7</i><i style="flex:1">8</i><i style="flex:1">9</i><i style="flex:1">+</i></div><div class="kr"><i style="flex:1">4</i><i style="flex:1">5</i><i style="flex:1">6</i><i style="flex:1">+</i></div><div class="kr"><i style="flex:1">1</i><i style="flex:1">2</i><i style="flex:1">3</i><i class="g" style="flex:1">↵</i></div><div class="kr"><i style="flex:2.1">0</i><i style="flex:1">.</i><i class="g" style="flex:1">↵</i></div></div></div><div class="pad"></div></div><div class="lip"></div><div class="laptop-base" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -4674,7 +4725,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
             </div>
 
             <div class="compare-grid" style="margin-bottom: 18px;">
-              <div class="mini-box">
+              <div class="mini-box mini-box-dark mini-box-bad">
                 <h4>Les origines possibles d'une fuite</h4>
                 <ul class="zenpaie-hover-text">
                   <li><strong>Outil ou système :</strong> dysfonctionnement, paramétrage inadapté, limite applicative.</li>
@@ -4683,7 +4734,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                   <li><strong>Décisions humaines :</strong> mauvaise interprétation, arbitrage erroné ou opération inappropriée.</li>
                 </ul>
               </div>
-              <div class="mini-box">
+              <div class="mini-box mini-box-dark mini-box-good">
                 <h4>La bonne démarche</h4>
                 <ol class="zenpaie-hover-text" style="margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.88rem; color: var(--ink-dark-muted); line-height: 1.55;">
                   <li>Identifier où et pourquoi le problème apparaît.</li>
@@ -5479,7 +5530,9 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           }
         };
 
+        let naCurrentMode = "overview"; /* dernière vue de l'écran affichée (utilisée par les boutons ↑ NICOLA ASCENZO · STRASBOURG) */
         const setScreenMode = (mode) => {
+          naCurrentMode = mode;
           const meta = screenModeMeta[mode];
           const isEmbedded = Boolean(meta);
 
@@ -5542,6 +5595,16 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           } catch (e) {}
         }
         window.__navigateScreenMode = navigateScreenMode;
+
+        /* Boutons « ↑ NICOLA ASCENZO · STRASBOURG » : remontent en haut de page en retrouvant l'onglet de l'écran où l'on était */
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest && e.target.closest(".section-back-top-btn");
+          if (!btn) return;
+          e.preventDefault();
+          setScreenMode(naCurrentMode);
+          const top = document.getElementById("top");
+          if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         setScreenMode(hashToMode[location.hash] || "overview");
 
         /* Retour / avancer : on rétablit la vue de l'écran, l'état déplié et la position de défilement de l'étape visée */
@@ -5553,7 +5616,8 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
         window.addEventListener("pagehide", naSyncState);
         window.addEventListener("popstate", () => {
           clearTimeout(naScrollTimer);
-          setScreenMode(hashToMode[location.hash] || "overview");
+          /* Une ancre interne (#console, #top…) ne doit pas changer la vue de l'écran : seul un vrai Retour/Avancer le fait */
+          if (!(location.hash && !hashToMode[location.hash])) setScreenMode(hashToMode[location.hash] || "overview");
           naApplyState(history.state);
         });
         try {
