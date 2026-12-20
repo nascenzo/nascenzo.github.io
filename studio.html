@@ -2279,6 +2279,15 @@
       color: #f9b710;
     }
 
+    /* Petites invitations discrètes au-dessus des pastilles cliquables de l'écran */
+    .screen-hint {
+      margin: 0 0 6px;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      color: rgba(224, 220, 242, 0.72);
+      letter-spacing: 0.01em;
+    }
+
     .screen-tabs-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4291,6 +4300,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                     </div>
                   </div>
 
+                  <p class="screen-hint">👇 Cliquez sur l'une des 4 cases pour explorer un angle</p>
                   <div class="screen-tabs-row" role="tablist" aria-label="Angles d'intervention dans l'écran">
                     <button type="button" class="screen-tab-btn active" role="tab" aria-selected="true" id="tab-sc-besoin" aria-controls="sc-besoin" tabindex="0" data-sc-tab="sc-besoin">01 · Selon votre sujet</button>
                     <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" id="tab-sc-avant-prod" aria-controls="sc-avant-prod" tabindex="-1" data-sc-tab="sc-avant-prod">02 · Avant mise en prod</button>
@@ -4300,6 +4310,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 
                   <!-- Onglet 01 -->
                   <div class="screen-tab-panel active" id="sc-besoin" role="tabpanel" aria-labelledby="tab-sc-besoin" tabindex="0">
+                    <p class="screen-hint">👇 Choisissez un cas d'usage</p>
                     <div class="screen-need-pills" role="radiogroup" aria-label="Choisir un sujet">
                       <button type="button" class="screen-need-pill active" role="radio" aria-checked="true" tabindex="0" data-sc-need="projet">Projet / Parcours SI</button>
                       <button type="button" class="screen-need-pill" role="radio" aria-checked="false" tabindex="-1" data-sc-need="donnees">Fiabilisation de données</button>
