@@ -3354,7 +3354,7 @@
       box-shadow: 0 0 7px 3px #7ab8e6, 0 0 22px 7px rgba(70, 140, 200, .75) !important;
     }
     /* Taille d'origine du clavier ; réduit seulement sur écrans étroits pour ne jamais couper les touches */
-    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.96) !important; padding-left: 3% !important; padding-right: 3% !important; } }
+    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.96) !important; padding-left: 1% !important; padding-right: 1% !important; } }
 
     .pad {
       flex: 1;
@@ -6284,8 +6284,11 @@ window.addEventListener("load", function () {
     btn.setAttribute("aria-pressed", String(soundOn));
     var label = soundOn ? "Couper le son" : "Activer le son";
     btn.setAttribute("aria-label", label); btn.title = label;
-    if (soundOn) { ac(); tick(); startFlow(); }
-    else { stopFlow(); hush(); }
+    if (soundOn) {
+      ac(); tick(); startFlow();
+      /* Son activé pendant la lecture : on lit tout de suite l'étape en cours (sans devoir passer à l'étape suivante) */
+      if (playing) say(NARR[parseInt(panel.getAttribute("data-step"), 10) || 0]);
+    } else { stopFlow(); hush(); }
   }
 
   document.addEventListener("click", function (e) {
