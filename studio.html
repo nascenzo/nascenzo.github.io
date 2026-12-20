@@ -3354,7 +3354,11 @@
       box-shadow: 0 0 7px 3px #7ab8e6, 0 0 22px 7px rgba(70, 140, 200, .75) !important;
     }
     /* Taille d'origine du clavier ; réduit seulement sur écrans étroits pour ne jamais couper les touches */
-    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.96) !important; padding-left: 1% !important; padding-right: 1% !important; } }
+    /* Écrans moyens (iPad…) : perspective plus douce, le bord du haut du clavier a la même largeur que l'écran et le bord du bas ne dépasse pas de la page */
+    @media (max-width: 1250px) {
+      .deck-wrap { perspective: 2600px !important; }
+      .deck { transform: rotateX(40deg) !important; padding-left: 0 !important; padding-right: 0 !important; }
+    }
 
     .pad {
       flex: 1;
@@ -6239,12 +6243,17 @@ window.addEventListener("load", function () {
   }
   function say(txt) {
     if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    try { window.speechSynthesis.resume(); } catch (e) {}
-    var u = new SpeechSynthesisUtterance(txt);
-    u.lang = "fr-FR";
-    var v = pickVoice(); if (v) u.voice = v;
-    window.speechSynthesis.speak(u);
+    var ss = window.speechSynthesis;
+    function go() {
+      try { ss.resume(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = "fr-FR";
+      var v = pickVoice(); if (v) u.voice = v;
+      ss.speak(u);
+    }
+    /* iPhone : un cancel() suivi aussitôt d'un speak() est ignoré. On ne coupe que si une voix est en cours, puis on laisse un court délai. */
+    if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(go, 120); }
+    else go();
   }
   function hush() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
