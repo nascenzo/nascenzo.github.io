@@ -3354,7 +3354,7 @@
       box-shadow: 0 0 7px 3px #7ab8e6, 0 0 22px 7px rgba(70, 140, 200, .75) !important;
     }
     /* Taille d'origine du clavier ; réduit seulement sur écrans étroits pour ne jamais couper les touches */
-    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.9) !important; } }
+    @media (max-width: 1250px) { .deck { transform: rotateX(40deg) scaleX(.96) !important; padding-left: 3% !important; padding-right: 3% !important; } }
 
     .pad {
       flex: 1;
@@ -4118,11 +4118,20 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 .bp-panel[data-step="1"] .bp-leakset,.bp-panel[data-step="2"] .bp-leakset,.bp-panel[data-step="4"] .bp-leakset{opacity:0!important}
 .bp-panel[data-step="1"] .bp-ring-1,.bp-panel[data-step="2"] .bp-ring-2,.bp-panel[data-step="3"] .bp-ring-3,.bp-panel[data-step="4"] .bp-ring-4{opacity:1}
 
-.bp-sound{position:absolute;top:0;right:0;width:5.8%;height:10.6%;min-width:44px;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;border-radius:0 20px 0 0}
-.bp-sound:hover{background:rgba(143,182,255,.14)}
+.bp-sound{position:absolute;top:0;right:0;width:5.8%;height:10.6%;min-width:44px;min-height:44px;background:rgba(8,24,78,.96);border:0;border-left:1px solid rgba(143,182,255,.45);border-bottom:1px solid rgba(143,182,255,.45);padding:0;cursor:pointer;border-radius:0 20px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6f0ff;font:700 8px/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.bp-sound:hover{background:rgba(24,52,128,.98)}
 .bp-sound:focus-visible{outline:3px solid #f9b710;outline-offset:-3px}
-.bp-sound::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:3px;background:#ff8a8a;border-radius:2px;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 2px rgba(10,26,70,.85)}
-.bp-panel[data-sound="on"] .bp-sound::after{display:none}
+.bp-sound svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bp-sound .bp-snd-on{display:none}
+.bp-panel[data-sound="on"] .bp-sound .bp-snd-on{display:block}
+.bp-panel[data-sound="on"] .bp-sound .bp-snd-off{display:none}
+.bp-sound .bp-snd-txt-on{display:none}
+.bp-panel[data-sound="on"] .bp-sound .bp-snd-txt-on{display:inline}
+.bp-panel[data-sound="on"] .bp-sound .bp-snd-txt-off{display:none}
+.bp-panel:not([data-sound="on"]) .bp-sound{animation:bpSndPulse 2.2s ease-in-out infinite}
+@keyframes bpSndPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(249,183,16,0)}50%{box-shadow:inset 0 0 0 2px rgba(249,183,16,.85)}}
+@media (prefers-reduced-motion:reduce){.bp-panel:not([data-sound="on"]) .bp-sound{animation:none}}
+@media (max-width:760px){.bp-sound{width:auto;height:auto;min-width:0;min-height:32px;padding:0 9px;flex-direction:row;gap:5px;border-radius:0 20px 0 12px}.bp-sound svg{width:17px;height:17px}}
 .bp-controls{margin:12px 16px 16px;display:inline-flex;flex-direction:column;border:1px solid rgba(143,182,255,.6);background:rgba(8,20,64,.6)}
 .bp-step-line{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:.84rem;color:#dbeafe;border-bottom:1px solid rgba(143,182,255,.6)}
 .bp-step-sep{opacity:.5}
@@ -4722,7 +4731,7 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                   <ellipse class="bp-ring bp-ring-3" cx="628" cy="505" rx="62" ry="112" fill="none" stroke="#ffd678" stroke-width="5" stroke-dasharray="14 10" filter="url(#bpGlowGold)"/>
                   <ellipse class="bp-ring bp-ring-4" cx="1290" cy="482" rx="400" ry="150" transform="rotate(-20 1290 482)" fill="none" stroke="#9fe0ff" stroke-width="5" stroke-dasharray="14 10" filter="url(#bpGlowBlue)"/>
                 </svg>
-                <button type="button" class="bp-sound" id="bpSound" aria-pressed="false" aria-label="Activer le son" title="Activer le son"></button>
+                <button type="button" class="bp-sound" id="bpSound" aria-pressed="false" aria-label="Activer le son" title="Activer le son"><svg class="bp-snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="bp-snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></svg><span class="bp-snd-txt-off">Son</span><span class="bp-snd-txt-on">Son</span></button>
               </div>
 
               <div class="bp-controls" role="group" aria-label="Lecture du schéma">
@@ -6231,6 +6240,7 @@ window.addEventListener("load", function () {
   function say(txt) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
+    try { window.speechSynthesis.resume(); } catch (e) {}
     var u = new SpeechSynthesisUtterance(txt);
     u.lang = "fr-FR";
     var v = pickVoice(); if (v) u.voice = v;
@@ -6259,7 +6269,13 @@ window.addEventListener("load", function () {
     el("bpPlay").setAttribute("aria-pressed", String(playing));
     el("bpPlayIcon").textContent = playing ? "❚❚" : "▶";
     el("bpPlayLabel").textContent = playing ? "Pause" : "Play";
-    if (playing) { if (soundOn) { tick(); startFlow(); } } else stopFlow();
+    if (playing) {
+      if (soundOn) {
+        ac(); tick(); startFlow();
+        var cs = parseInt(panel.getAttribute("data-step"), 10) || 0;
+        say(NARR[cs]); /* la voix démarre dès le Play (sur iPhone/iPad, il faut un geste direct) */
+      }
+    } else { stopFlow(); hush(); }
   }
   function toggleSound() {
     var panel = el("bpPanel"), btn = el("bpSound"); if (!panel || !btn) return;
