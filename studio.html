@@ -4149,6 +4149,44 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
 @media (max-width:760px){.bp-controls{display:flex}.bp-btn-play{min-width:0}}
 </style>
 
+<style id="na-more-style">
+html body .laptop-screen .na-more-card{position:relative;display:flex;flex-direction:column;cursor:pointer}
+html body .laptop-screen .na-more-card h4{padding-right:36px}
+html body .laptop-screen .na-more-btn{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:0;background:#fcd34d;color:#0b1022;font-size:1.25rem;font-weight:900;line-height:1;font-family:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+html body .laptop-screen .na-more-card .na-more-btn{position:absolute;top:9px;right:9px}
+html body .laptop-screen .na-more-btn:hover{background:#fde68a;transform:scale(1.08)}
+html body .laptop-screen .na-more-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html body .laptop-screen .na-more-card p.na-teaser{font-size:.95rem;font-weight:700;line-height:1.4;margin:0 0 10px}
+.na-more-hint{margin-top:auto;font-size:.7rem;color:#bfdbfe}
+html body .laptop-screen #screenViewCv li.na-cv-item{list-style:none;margin-left:-15px;display:grid;grid-template-columns:minmax(0,1fr) 28px;column-gap:10px;align-items:center;padding:5px 0;cursor:pointer}
+.na-cv-item>strong,.na-cv-item>.na-teaser-cv{grid-column:1}
+.na-cv-item>.na-more-btn{grid-column:2;grid-row:1/span 2}
+#naMoreModal{z-index:200}
+#naMoreModal .modal-card{max-width:560px;background:#1e3a8a;color:#f4f7ff;border:1px solid #3b5bb5}
+#naMoreModal .na-more-kicker{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bfdbfe}
+#naMoreModal h3{color:#fcd34d;font-size:1.15rem;margin:4px 44px 14px 0}
+#naMoreModal p,#naMoreModal li{font-size:.92rem;line-height:1.55;color:#f4f7ff}
+#naMoreModal p+p,#naMoreModal ul+p,#naMoreModal p+ul{margin-top:9px}
+#naMoreModal h4{color:#dbeafe;font-size:.95rem;margin:14px 0 8px}
+#naMoreModal h4:first-child{margin-top:0}
+#naMoreModal ul{padding-left:18px;margin:0;display:grid;gap:7px}
+#naMoreModal b,#naMoreModal strong{color:#fde68a}
+@media (min-width:821px) and (max-width:1100px){
+  html body #screenViewContact > div:first-child{grid-template-columns:200px minmax(0,1fr)!important}
+}
+@media (min-width:821px){html body .laptop-screen .screen-above-image-banner{margin-top:22px!important;margin-bottom:30px!important}}
+@media (min-width:821px){
+  html body .laptop-screen #screenViewContact{justify-content:center!important}
+  html body .laptop-screen #screenViewContact > div:first-child{flex:0 0 auto!important;align-items:center!important}
+  html body .laptop-screen #screenViewContact > div + div{margin-top:36px!important}
+}
+@media (min-width:821px){
+  html body .laptop-screen #screenViewCv,html body .laptop-screen #screenViewDetails{justify-content:center!important}
+  html body .laptop-screen #screenViewCv > div:first-child,html body .laptop-screen #screenViewDetails > div:first-child{flex:0 0 auto!important}
+  html body .laptop-screen #screenViewCv > div + div,html body .laptop-screen #screenViewDetails > div + div{margin-top:36px!important}
+}
+@media print{#naMoreModal{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -4330,21 +4368,23 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                       <button type="button" class="screen-need-pill" role="radio" aria-checked="false" tabindex="-1" data-sc-need="conformite">Conformité & Documents</button>
                     </div>
                     <div class="screen-grid-3">
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>Risque fréquent</h4>
-                        <p id="scNeedRisk">Quand outils, règles ou réglementations évoluent, un manque d'écoute terrain crée des spécifications floues et des blocages tardifs.</p>
+                        <button type="button" class="na-more-btn" data-more="risk" aria-haspopup="dialog" aria-label="En savoir plus : Risque fréquent">+</button>
+                        <p class="na-teaser" id="scNeedRisk">Une règle floue se paie en recette… ou en production.</p>
+                        <span class="na-more-hint">Cliquez sur + pour lire le contexte</span>
                       </div>
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>Mes 3 réflexes</h4>
-                        <ul id="scNeedActions">
-                          <li>Identifier vite les impacts au contact permanent du métier</li>
-                          <li>Apporter des faits et options claires pour faciliter les arbitrages</li>
-                          <li>Traduire en règles vérifiables et recette avant la mise en production</li>
-                        </ul>
+                        <button type="button" class="na-more-btn" data-more="actions" aria-haspopup="dialog" aria-label="En savoir plus : Mes 3 réflexes">+</button>
+                        <p class="na-teaser" id="scNeedActions">Mesurer · Éclairer · Vérifier</p>
+                        <span class="na-more-hint">Cliquez sur + pour tout afficher</span>
                       </div>
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>Repère concret</h4>
-                        <p id="scNeedProof">Exemple vécu : jusqu'à −30 % de délai de traitement et de validations sur certains parcours/accords et déploiement de nouveaux parcours/produits applicatifs (comme le vélo/VAE), selon les orientations décidées par l'entreprise, sur web, mobile et intranet.</p>
+                        <button type="button" class="na-more-btn" data-more="proof" aria-haspopup="dialog" aria-label="En savoir plus : Repère concret">+</button>
+                        <p class="na-teaser" id="scNeedProof">Deux fois −30 % : moins de délai, moins d'appels.</p>
+                        <span class="na-more-hint">Cliquez sur + pour voir l'exemple vécu</span>
                       </div>
                     </div>
                     <div class="screen-transposability-banner">
@@ -4356,17 +4396,26 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                   <!-- Onglet 02 -->
                   <div class="screen-tab-panel" id="sc-avant-prod" role="tabpanel" aria-labelledby="tab-sc-avant-prod" tabindex="0">
                     <div class="screen-grid-3">
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>1. Règles de gestion</h4>
-                        <p>Vérification des cas limites, exceptions et conditions d'accord afin qu'aucune règle ambiguë ne crée de friction pour les utilisateurs.</p>
+                        <button type="button" class="na-more-btn" data-more="av1" aria-haspopup="dialog" aria-label="En savoir plus : 1. Règles de gestion">+</button>
+                        <p class="na-teaser">Les cas limites, repérés avant de bloquer.</p>
+                        <span class="na-more-hint">Cliquez sur + pour en savoir plus</span>
+                        <template id="naMore-av1"><p>Vérification des cas limites, exceptions et conditions d'accord afin qu'aucune règle ambiguë ne crée de friction pour les utilisateurs.</p></template>
                       </div>
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>2. Données & référentiels</h4>
-                        <p>Fiabilisation des données produit et des flux (<span class="na-abbr" tabindex="0" data-abbr="FVA" aria-label="FVA — Fichier des Véhicules Assurés : Fichier national de référence recensant les véhicules immatriculés et leur couverture d'assurance responsabilité civile.">FVA</span>, classifications <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span> - 2 M de véhicules) et contrôle des anomalies avant mise en service.</p>
+                        <button type="button" class="na-more-btn" data-more="av2" aria-haspopup="dialog" aria-label="En savoir plus : 2. Données &amp; référentiels">+</button>
+                        <p class="na-teaser">Des données contrôlées avant la mise en service.</p>
+                        <span class="na-more-hint">Cliquez sur + pour en savoir plus</span>
+                        <template id="naMore-av2"><p>Fiabilisation des données produit et des flux (<span class="na-abbr" tabindex="0" data-abbr="FVA" aria-label="FVA — Fichier des Véhicules Assurés : Fichier national de référence recensant les véhicules immatriculés et leur couverture d'assurance responsabilité civile.">FVA</span>, classifications <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span> - 2 M de véhicules) et contrôle des anomalies avant mise en service.</p></template>
                       </div>
-                      <div class="screen-box">
+                      <div class="screen-box na-more-card">
                         <h4>3. Documents & parcours</h4>
-                        <p>Contrôle de bout en bout des écrans et éditions (devis, souscription, <span class="na-abbr" tabindex="0" data-abbr="DDAC" aria-label="DDAC — Document d'Entrée en Relation / Devoir de Conseil : Document d'information remis au client en assurance pour formaliser le recueil de ses besoins et le conseil délivré.">DDAC</span>, <span class="na-abbr" tabindex="0" data-abbr="IPID" aria-label="IPID — Insurance Product Information Document : Document d'information normalisé synthétisant les garanties, exclusions, plafonds et obligations essentielles d'un contrat d'assurance.">IPID</span>, Conditions Particulières, attestations <span class="na-abbr" tabindex="0" data-abbr="FR/EN" aria-label="FR/EN — Français / Anglais : Disponibilité bilingue des documents ou attestations (par exemple attestations d'assurance en français et en anglais).">FR/EN</span>) avant diffusion.</p>
+                        <button type="button" class="na-more-btn" data-more="av3" aria-haspopup="dialog" aria-label="En savoir plus : 3. Documents &amp; parcours">+</button>
+                        <p class="na-teaser">Du devis à l'attestation, contrôlé avant diffusion.</p>
+                        <span class="na-more-hint">Cliquez sur + pour en savoir plus</span>
+                        <template id="naMore-av3"><p>Contrôle de bout en bout des écrans et éditions (devis, souscription, <span class="na-abbr" tabindex="0" data-abbr="DDAC" aria-label="DDAC — Document d'Entrée en Relation / Devoir de Conseil : Document d'information remis au client en assurance pour formaliser le recueil de ses besoins et le conseil délivré.">DDAC</span>, <span class="na-abbr" tabindex="0" data-abbr="IPID" aria-label="IPID — Insurance Product Information Document : Document d'information normalisé synthétisant les garanties, exclusions, plafonds et obligations essentielles d'un contrat d'assurance.">IPID</span>, Conditions Particulières, attestations <span class="na-abbr" tabindex="0" data-abbr="FR/EN" aria-label="FR/EN — Français / Anglais : Disponibilité bilingue des documents ou attestations (par exemple attestations d'assurance en français et en anglais).">FR/EN</span>) avant diffusion.</p></template>
                       </div>
                     </div>
                     <div class="screen-transposability-banner">
@@ -4378,23 +4427,28 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                   <!-- Onglet 03 -->
                   <div class="screen-tab-panel" id="sc-impact" role="tabpanel" aria-labelledby="tab-sc-impact" tabindex="0">
                     <div class="screen-grid-2">
-                      <div class="screen-box screen-box-bad">
+                      <div class="screen-box screen-box-bad na-more-card">
                         <h4>Sans cadrage ni contrôle amont</h4>
-                        <ul>
+                        <button type="button" class="na-more-btn" data-more="impact" aria-haspopup="dialog" aria-label="En savoir plus : Sans / Avec cadrage">+</button>
+                        <p class="na-teaser">Règles floues, cas découverts trop tard.</p>
+                        <span class="na-more-hint">Cliquez sur + pour comparer</span>
+                        <template id="naMore-impact"><h4>Sans cadrage ni contrôle amont</h4><ul>
                           <li>Règles interprétées différemment selon les équipes</li>
                           <li>Cas bloquants découverts tardivement ou en production</li>
                           <li>Contournements manuels chronophages sur le terrain</li>
                           <li>Corrections dans l'urgence avec risque d'erreur</li>
-                        </ul>
-                      </div>
-                      <div class="screen-box screen-box-good">
-                        <h4>Avec mon intervention</h4>
-                        <ul>
+                        </ul><h4>Avec mon intervention</h4><ul>
                           <li>Exigences métier traduites en règles claires et vérifiables</li>
                           <li>Cas bloquants remontés et arbitrés avant mise en production</li>
                           <li>Données contrôlées et parcours fluides pour les utilisateurs</li>
                           <li>Suivi structuré jusqu'à la stabilisation opérationnelle</li>
-                        </ul>
+                        </ul></template>
+                      </div>
+                      <div class="screen-box screen-box-good na-more-card">
+                        <h4>Avec mon intervention</h4>
+                        <button type="button" class="na-more-btn" data-more="impact" aria-haspopup="dialog" aria-label="En savoir plus : Sans / Avec cadrage">+</button>
+                        <p class="na-teaser">Règles claires, blocages arbitrés avant la mise en production.</p>
+                        <span class="na-more-hint">Cliquez sur + pour comparer</span>
                       </div>
                     </div>
                     <div class="screen-transposability-banner">
@@ -4406,18 +4460,24 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                   <!-- Onglet 04 : Quand ça coince (version aperçu dans l'écran) -->
                   <div class="screen-tab-panel" id="sc-coince" role="tabpanel" aria-labelledby="tab-sc-coince" tabindex="0">
                     <div class="screen-grid-2" style="margin-bottom: 10px;">
-                      <div class="screen-box screen-box-bad">
+                      <div class="screen-box screen-box-bad na-more-card">
                         <h4>Symptôme vs origine réelle</h4>
-                        <p>Une fuite n'est pas toujours là où on le croit : outil, règle métier, processus ou décision humaine. Identifier l'origine évite d'empiler des rustines.</p>
+                        <button type="button" class="na-more-btn" data-more="co1" aria-haspopup="dialog" aria-label="En savoir plus : Symptôme vs origine réelle">+</button>
+                        <p class="na-teaser">La fuite n'est pas toujours là où on le croit.</p>
+                        <span class="na-more-hint">Cliquez sur + pour en savoir plus</span>
+                        <template id="naMore-co1"><p>Une fuite n'est pas toujours là où on le croit : outil, règle métier, processus ou décision humaine. Identifier l'origine évite d'empiler des rustines.</p></template>
                       </div>
-                      <div class="screen-box screen-box-good">
+                      <div class="screen-box screen-box-good na-more-card">
                         <h4>Réflexe en 4 temps</h4>
-                        <ul style="list-style:none;padding-left:0;">
+                        <button type="button" class="na-more-btn" data-more="co2" aria-haspopup="dialog" aria-label="En savoir plus : Réflexe en 4 temps">+</button>
+                        <p class="na-teaser">Localiser · Distinguer · Corriger · Vérifier</p>
+                        <span class="na-more-hint">Cliquez sur + pour en savoir plus</span>
+                        <template id="naMore-co2"><ul style="list-style:none;padding-left:0;">
                           <li>1. Localiser où et pourquoi l'écart apparaît</li>
                           <li>2. Distinguer l'origine (technique, règle, process, décision)</li>
                           <li>3. Faire corriger au bon niveau</li>
                           <li>4. Vérifier la stabilisation durable</li>
-                        </ul>
+                        </ul></template>
                       </div>
                     </div>
                     <div class="screen-transposability-banner">
@@ -4433,11 +4493,22 @@ html body .laptop-screen .screen-topbar #screenToutAfficherBtn{padding:4px 12px!
                     <div class="screen-box">
                       <h4>Expérience & postes clés</h4>
                       <ul>
-                        <li><strong>2026 - Étude de faisabilité entrepreneuriale (ZenPaie) :</strong> Analyse du besoin, cadrage fonctionnel et étude de faisabilité : entretiens terrain auprès de commerçants du secteur CHR en Alsace, échange avec French Tech Est, business plan chiffré. Je souhaite remettre mon expertise <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> au service d'une entreprise.</li>
-                        <li><strong>Oct. 2002 - fin 2025 - <span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> · Crédit Mutuel Alliance Fédérale (Strasbourg) :</strong> Chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span> / <span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> (rôle de chef de projet), équipe Auto / Habitation avec expertise confirmée en Auto (interventions en Habitation), périmètre France & international (Espagne, Italie, Belgique) : interface entre équipes métier, SI et éditique, conception & recette de parcours (web, mobile, intranet), mise en œuvre opérationnelle des règles, formation des utilisateurs, communication interne & conformité <span class="na-abbr" tabindex="0" data-abbr="RGPD" aria-label="RGPD — Règlement Général sur la Protection des Données : Cadre européen encadrant la collecte, l'usage, la sécurité, la durée de conservation et la traçabilité des données personnelles.">RGPD</span> / audit de ~100 profils.</li>
+                        <li class="na-cv-item"><strong>2026 - Étude de faisabilité (ZenPaie)</strong><span class="na-teaser-cv">Du terrain au business plan chiffré.</span>
+                          <button type="button" class="na-more-btn" data-more="cv2026" aria-haspopup="dialog" aria-label="En savoir plus : 2026 - Étude de faisabilité (ZenPaie)">+</button>
+                          <template id="naMore-cv2026"><p>Analyse du besoin, cadrage fonctionnel et étude de faisabilité : entretiens terrain auprès de commerçants du secteur CHR en Alsace, échange avec French Tech Est, business plan chiffré. Je souhaite remettre mon expertise <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span>/<span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> au service d'une entreprise.</p></template></li>
+                        <li class="na-cv-item"><strong>Oct. 2002 - fin 2025 - Chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span> / <span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span>, <span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span></strong><span class="na-teaser-cv">4 pays, du cadrage à la recette.</span>
+                          <button type="button" class="na-more-btn" data-more="cvacm" aria-haspopup="dialog" aria-label="En savoir plus : Oct. 2002 - fin 2025 - Chargé d'études MOA / AMOA, ACM">+</button>
+                          <template id="naMore-cvacm"><p><b><span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> · Crédit Mutuel Alliance Fédérale (Strasbourg)</b></p><ul><li><b>Rôle :</b> chargé d'études <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — Maîtrise d'Ouvrage : Entité métier qui définit le besoin, les règles de gestion, les priorités et valide la conformité fonctionnelle de la solution livrée.">MOA</span> / <span class="na-abbr" tabindex="0" data-abbr="AMOA" aria-label="AMOA — Assistance à Maîtrise d'Ouvrage : Accompagnement opérationnel de la maîtrise d'ouvrage : cadrage des besoins, rédaction des spécifications, recette et conduite du changement.">AMOA</span> (rôle de chef de projet), équipe Auto / Habitation avec expertise confirmée en Auto (interventions en Habitation).</li>
+<li><b>Périmètre :</b> France &amp; international (Espagne, Italie, Belgique).</li>
+<li><b>Missions :</b> interface entre équipes métier, SI et éditique ; conception &amp; recette de parcours (web, mobile, intranet) ; mise en œuvre opérationnelle des règles ; formation des utilisateurs ; communication interne.</li>
+<li><b>Conformité :</b> <span class="na-abbr" tabindex="0" data-abbr="RGPD" aria-label="RGPD — Règlement Général sur la Protection des Données : Cadre européen encadrant la collecte, l'usage, la sécurité, la durée de conservation et la traçabilité des données personnelles.">RGPD</span> / audit de ~100 profils.</li></ul></template></li>
                         <li style="list-style:none;"><strong>Référent fonctionnel véhicules (<span class="na-abbr" tabindex="0" data-abbr="FVA" aria-label="FVA — Fichier des Véhicules Assurés : Fichier national de référence recensant les véhicules immatriculés et leur couverture d'assurance responsabilité civile.">FVA</span> & <span class="na-abbr" tabindex="0" data-abbr="SRA" aria-label="SRA — Sécurité et Réparation Automobiles : Organisme technique de référence fournissant les classifications automobiles, données de réparation et repères statistiques/tarifaires.">SRA</span>) :</strong> 95 % du parc fiabilisé sur 2 millions d'automobiles.</li>
-                         <li><strong>Jan. → Sept. 2002 :</strong> détachement webmaster, gestion documentaire et espaces intranet (Crédit Mutuel · Strasbourg).</li>
-						<li><strong>Fév. 1996 → 2001 :</strong> gestion production et sinistres santé, puis production automobile (<span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> · Crédit Mutuel Alliance Fédérale ; intérim à Strasbourg en fév. 1996, embauche à Laval en août 1996, retour à Strasbourg en 2000).</li>
+                        <li class="na-cv-item"><strong>Janv. → sept. 2002 - Détachement webmaster</strong><span class="na-teaser-cv">L'intranet et la gestion documentaire.</span>
+                          <button type="button" class="na-more-btn" data-more="cvweb" aria-haspopup="dialog" aria-label="En savoir plus : Janv. → sept. 2002 - Détachement webmaster">+</button>
+                          <template id="naMore-cvweb"><p>détachement webmaster, gestion documentaire et espaces intranet (Crédit Mutuel · Strasbourg).</p></template></li>
+                        <li class="na-cv-item"><strong>Févr. 1996 → 2001 - Gestion santé et production auto</strong><span class="na-teaser-cv">Le métier appris côté gestion.</span>
+                          <button type="button" class="na-more-btn" data-more="cvsante" aria-haspopup="dialog" aria-label="En savoir plus : Févr. 1996 → 2001 - Gestion santé et production auto">+</button>
+                          <template id="naMore-cvsante"><p>gestion production et sinistres santé, puis production automobile (<span class="na-abbr" tabindex="0" data-abbr="ACM" aria-label="ACM — Assurances du Crédit Mutuel : Ensemble des sociétés d'assurance du Crédit Mutuel Alliance Fédérale (IARD, santé, vie).">ACM</span> · Crédit Mutuel Alliance Fédérale ; intérim à Strasbourg en fév. 1996, embauche à Laval en août 1996, retour à Strasbourg en 2000).</p></template></li>
                        </ul>
                     </div>
                     <div class="screen-box">
@@ -5356,6 +5427,12 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           }
         };
 
+        const scTeasers = {
+          projet: { risk: "Une règle floue se paie en recette… ou en production.", actions: "Mesurer · Éclairer · Vérifier", proof: "Deux fois −30 % : moins de délai, moins d'appels." },
+          donnees: { risk: "Une donnée fausse, et c'est le tarif qui dérape.", actions: "Repérer · Fiabiliser · Stabiliser", proof: "2 millions de véhicules : comment en fiabiliser 95 % ?" },
+          conformite: { risk: "La règle est connue. Est-elle bien dans le document ?", actions: "Anticiper · Traduire · Contrôler", proof: "À 4 jours de la mise en production, une anomalie…" }
+        };
+        window.__naNeedData = needData;
         const needPills = document.querySelectorAll(".need-pill");
         const needRiskEl = document.getElementById("needRisk");
         const needActionsEl = document.getElementById("needActions");
@@ -5539,7 +5616,7 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           },
           cv: {
             badge: "CV & PARCOURS · DANS L'ÉCRAN",
-            title: "Expérience, outils & formation",
+            title: "Mon parcours & ma recherche",
             panelId: "screenViewCv"
           },
           details: {
@@ -5549,7 +5626,7 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
           },
           contact: {
             badge: "CONTACT · DANS L'ÉCRAN",
-            title: "Échanger avec Nicola Ascenzo",
+            title: "Me contacter",
             panelId: "screenViewContact"
           }
         };
@@ -5691,11 +5768,10 @@ Pilotage <span class="na-abbr" tabindex="0" data-abbr="MOA" aria-label="MOA — 
             const item = needData[key];
             if (!item) return;
             scNeedPills.forEach((p) => p.classList.toggle("active", p === pill));
-            if (scNeedRisk) scNeedRisk.textContent = item.risk;
-            if (scNeedProof) scNeedProof.innerHTML = item.proof;
-            if (scNeedActions) {
-              scNeedActions.innerHTML = item.actions.map((a) => `<li>${a}</li>`).join("");
-            }
+            const t = scTeasers[key];
+            if (scNeedRisk) scNeedRisk.textContent = t.risk;
+            if (scNeedActions) scNeedActions.textContent = t.actions;
+            if (scNeedProof) scNeedProof.textContent = t.proof;
           });
         });
 
@@ -6334,5 +6410,112 @@ window.addEventListener("load", function () {
 <script data-goatcounter="https://nascenzo.goatcounter.com/count"
         data-goatcounter-settings='{"path": "/studio.html"}'
         async src="//gc.zgo.at/count.js"></script>
+<div class="modal-backdrop" id="naMoreModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="naMoreTitle">
+    <button type="button" class="modal-close" aria-label="Fermer">×</button>
+    <span class="na-more-kicker">En savoir plus</span>
+    <h3 id="naMoreTitle"></h3>
+    <div id="naMoreBody"></div>
+  </div>
+</div>
+<script id="na-more-script">
+(function () {
+  var box = document.getElementById("naMoreModal"), title = document.getElementById("naMoreTitle"),
+      body = document.getElementById("naMoreBody"), closeBtn = box.querySelector(".modal-close"), opener = null;
+  var proofs = {
+    projet: [["Problème", "appels systématiques vers le Siège pour des seuils de valeur acceptés de toute manière (véhicules haut de gamme) ; parcours Vélo/VAE à fluidifier et fiabiliser."],
+      ["Action", "révision du seuil d'accord, règles, spécifications et recette (web, mobile, intranet) ; cadrage d'un parcours Vélo/VAE, selon les orientations décidées par l'entreprise."],
+      ["Résultat", "jusqu'à −30 % de délai de traitement et de validation sur certains parcours et accords ; −30 % d'appels téléphoniques sur les accords haut de gamme."]],
+    donnees: [["Problème", "écarts et risques de perte d'historique."],
+      ["Action", "base de contrôle croisée et règles par type d'alerte sur les référentiels FVA (confirmation de l'immatriculation, fin de l'obligation d'apposer la carte verte) et SRA (études techniques et statistiques)."],
+      ["Résultat", "95 % du parc fiabilisé sur 2 millions de véhicules ; reprise dans nos outils des évolutions AGIRA et nouveaux indicateurs (comme l'hybride)."]],
+    conformite: [["Problème", "décliner les exigences métier dans les documents et les parcours."],
+      ["Action", "mise en œuvre après cadrage juridique, suivi des contrôles et d'une centaine de profils."],
+      ["Résultat", "Triman mis en place sur tous les courriers."],
+      ["Vigilance en recette", "à 4 jours de la mise en production, anomalie repérée sur un document marketing client : version destinée à l'imprimeur (quadrichromie) diffusée en dématérialisé ; version corrigée avant la mise en production."]]
+  };
+  function open(btn) {
+    var k = btn.getAttribute("data-more"), tpl = document.getElementById("naMore-" + k);
+    body.textContent = "";
+    if (tpl) {
+      title.textContent = btn.getAttribute("aria-label").replace("En savoir plus : ", "");
+      body.appendChild(tpl.content.cloneNode(true));
+    } else {
+      var pill = document.querySelector(".screen-need-pill.active"), key = pill.getAttribute("data-sc-need"), item = window.__naNeedData[key];
+      title.textContent = btn.closest(".na-more-card").querySelector("h4").textContent + " · " + pill.textContent.trim();
+      if (k === "risk") body.innerHTML = "<p>" + item.risk + "</p>";
+      if (k === "actions") body.innerHTML = "<ul>" + item.actions.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul>";
+      if (k === "proof") body.innerHTML = proofs[key].map(function (r) { return "<p><b>" + r[0] + " :</b> " + r[1] + "</p>"; }).join("");
+    }
+    opener = btn; box.classList.add("open"); document.body.style.overflow = "hidden"; closeBtn.focus();
+  }
+  function close() {
+    if (!box.classList.contains("open")) return;
+    box.classList.remove("open"); document.body.style.overflow = "";
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest(".modal-close") === closeBtn) return close();
+    if (e.target.closest(".na-abbr")) return;
+    var card = e.target.closest(".na-more-card, .na-cv-item");
+    if (card) open(card.querySelector(".na-more-btn"));
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") {
+      var f = box.querySelectorAll("button, a[href], [tabindex='0']"), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener("popstate", close);
+
+  /* Même hauteur d'écran sur tous les onglets (ordinateur) : on mesure chaque vue et on applique la plus grande */
+  var screen = document.querySelector(".laptop-screen"), over = document.querySelector(".screen-body"),
+      host = document.getElementById("screenEmbeddedHost");
+  function equalize() {
+    var els = [over, host].concat([].slice.call(document.querySelectorAll(".screen-mode-panel, .screen-tab-panel")));
+    els.slice(0, 2).forEach(function (el) { el.style.removeProperty("min-height"); });
+    if (window.innerWidth <= 820) return;
+    var saved = els.map(function (el) { return [el.getAttribute("style"), el.getAttribute("class"), el.hidden]; });
+    var y = window.scrollY, focused = document.activeElement;
+    var panels = [].slice.call(document.querySelectorAll(".screen-mode-panel")), subs = [].slice.call(document.querySelectorAll(".screen-tab-panel"));
+    var sizes = [], go = document.getElementById("screenGoConsoleBtn"), goStyle = go.getAttribute("style");
+    function measure(cont) { sizes.push([cont, screen.getBoundingClientRect().height, cont.getBoundingClientRect().height]); }
+    host.hidden = true; host.style.setProperty("display", "none", "important");
+    over.style.setProperty("display", "grid", "important");
+    measure(over);
+    over.style.setProperty("display", "none", "important");
+    host.hidden = false; host.style.setProperty("display", "flex", "important");
+    panels.forEach(function (p) {
+      panels.forEach(function (q) { q.hidden = q !== p; q.style.display = q === p ? "flex" : "none"; });
+      go.style.display = p.id === "screenViewApproach" ? "inline-flex" : "none";
+      if (p.id === "screenViewApproach") subs.forEach(function (t) { subs.forEach(function (u) { u.classList.toggle("active", u === t); }); measure(host); });
+      else measure(host);
+    });
+    els.forEach(function (el, i) {
+      if (saved[i][0] === null) el.removeAttribute("style"); else el.setAttribute("style", saved[i][0]);
+      if (saved[i][1] !== null) el.setAttribute("class", saved[i][1]);
+      el.hidden = saved[i][2];
+    });
+    if (goStyle === null) go.removeAttribute("style"); else go.setAttribute("style", goStyle);
+    var max = Math.max.apply(null, sizes.map(function (z) { return z[1]; }));
+    [over, host].forEach(function (cont) {
+      var chrome = Math.min.apply(null, sizes.filter(function (z) { return z[0] === cont; }).map(function (z) { return z[1] - z[2]; }));
+      cont.style.setProperty("min-height", (max - chrome) + "px", "important");
+    });
+    window.scrollTo({ top: y, behavior: "instant" });
+    if (focused && focused !== document.body && focused.focus) focused.focus({ preventScroll: true });
+  }
+  var timer, lastW = 0;
+  new ResizeObserver(function () {
+    if (screen.offsetWidth === lastW) return;
+    lastW = screen.offsetWidth; clearTimeout(timer); timer = setTimeout(equalize, 80);
+  }).observe(screen);
+  window.addEventListener("load", equalize);
+  if (document.fonts) document.fonts.ready.then(equalize);
+})();
+</script>
 </body>
 </html>
