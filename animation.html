@@ -21,10 +21,36 @@ nav{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 button,a{font:inherit;color:#fff;background:#1c4a7a;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none}
 button:hover,a:hover{background:#2766a5}
 #play{flex-shrink:0;min-width:86px}
+.ph{display:none}
+/* smartphone uniquement (tablettes et ordinateurs inchangés) */
+html.phone main{padding:6px;box-sizing:border-box;max-width:none;display:flex;flex-direction:column;gap:6px;height:100vh;height:100dvh}
+html.phone .ph{display:block}
+html.phone .phtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#8fb8ee}
+html.phone .back{position:static;padding:6px 12px;font-size:13px;color:#fff}
+html.phone svg{flex:1 1 0;min-height:0;width:100%;height:100%;border-radius:10px}
+html.phone nav{margin:0}
+html.phone .chapters{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;cursor:auto;min-width:0;position:relative;scrollbar-width:none}
+html.phone .chapters button{flex:0 0 auto;padding:7px 10px;font-size:12px}
+html.phone #play{min-width:70px;padding:7px 8px;font-size:13px}
+/* téléphone tenu à la verticale */
+html.phone.portrait main{justify-content:center}
+html.phone.portrait svg{flex:0 0 auto;height:auto}
+html.phone.portrait #phcap{font-size:19px;line-height:1.35;text-align:center;min-height:3em;padding:6px}
+html.phone:not(.portrait) #phcap{display:none}
+html.phone.portrait #full{display:block;font-size:16px;padding:13px;background:#1d6fe0}
+html.phone #full{display:none}
+/* mode agrandi : image pivotée de 90°, même si la rotation du téléphone est bloquée */
+html.phone.rot body{overflow:hidden}
+html.phone.rot main{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:rotate(90deg);background:#06122b;justify-content:flex-start}
+html.phone.rot svg{flex:1 1 0;height:100%}
+html.phone.rot #phcap,html.phone.rot #full{display:none}
+html.phone.rot #small{display:inline-block}
+#small{display:none;font-size:13px;padding:6px 12px}
 </style>
 </head>
 <body>
 <main>
+<div class="phtop"><a class="back" href="studio.html#vue-details">← Retour</a><span class="ph">Scénario illustratif</span><button id="small" class="ph" type="button">Réduire</button></div>
 <svg id="s" viewBox="0 0 1600 900" role="img" aria-label="Animation : une demande descend de la Direction jusqu'au chef de projet et se précise à chaque étage">
 <defs>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#4a86d8" stroke-opacity=".18"/></pattern>
@@ -45,6 +71,7 @@ button:hover,a:hover{background:#2766a5}
 <rect width="1600" height="900" fill="url(#sky)"/><g id="bg"></g>
 <g id="cam"></g><g id="ui"></g>
 </svg>
+<div id="phcap" class="ph" aria-live="off"></div>
 <nav>
 <div class="timeline-row">
 <div class="chapters" id="chapters">
@@ -53,7 +80,7 @@ button:hover,a:hover{background:#2766a5}
 <button id="play">Pause</button>
 </div>
 </nav>
-<a class="back" href="studio.html#vue-details">← Retour</a>
+<button id="full" class="ph" type="button">⤢ Agrandir l’animation</button>
 </main>
 <script>
 const NS='http://www.w3.org/2000/svg', cam=document.getElementById('cam'), ui=document.getElementById('ui');
@@ -504,6 +531,7 @@ function seekFromEvent(e, btn){
   render(t);updateTimeline(t);
 }
 chaptersEl.addEventListener('pointerdown',e=>{
+  if(root.classList.contains('phone'))return;
   if(e.button!==0&&e.pointerType==='mouse')return;
   const btn=e.target.closest('button[data-t]');
   if(!btn)return;
@@ -533,6 +561,27 @@ function endScrub(e){
 chaptersEl.addEventListener('pointerup',endScrub);
 chaptersEl.addEventListener('pointercancel',endScrub);
 window.seek=v=>{t=v;on=false;render(t);updateTimeline(t)};
+// ===== Smartphone =====
+var root=document.documentElement;
+const svgEl=document.getElementById('s'), phcap=document.getElementById('phcap');
+function layout(){
+  const phone=Math.min(innerWidth,innerHeight)<=500, portrait=phone&&innerHeight>innerWidth;
+  root.classList.toggle('phone',phone);root.classList.toggle('portrait',portrait);
+  if(!portrait)root.classList.remove('rot');
+  svgEl.setAttribute('viewBox',phone?'0 84 1600 800':'0 0 1600 900');
+}
+addEventListener('resize',layout);layout();
+document.getElementById('full').onclick=()=>root.classList.add('rot');
+document.getElementById('small').onclick=()=>root.classList.remove('rot');
+chapBtns.forEach(b=>b.addEventListener('click',()=>{if(!root.classList.contains('phone'))return;t=+b.dataset.t;render(t);updateTimeline(t);on=true;label()}));
+let lastChap=null;
+const baseUpdate=updateTimeline;
+updateTimeline=time=>{baseUpdate(time);
+  if(!root.classList.contains('phone'))return;
+  if(phcap.textContent!==capText.textContent)phcap.textContent=capText.textContent;
+  const a=chaptersEl.querySelector('.active');
+  if(a&&a!==lastChap){lastChap=a;chaptersEl.scrollLeft=a.offsetLeft-chaptersEl.clientWidth/2+a.offsetWidth/2}
+};
 label();requestAnimationFrame(frame);
 </script>
 </body>
