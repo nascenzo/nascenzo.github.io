@@ -4188,6 +4188,17 @@ html body .laptop-screen #screenViewCv li.na-cv-item{list-style:none;margin-left
 @media (min-width:821px){html body .laptop-screen .screen-synth-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media print{#naMoreModal{display:none!important}}
 </style>
+<style>
+.na-anim-row{display:flex;justify-content:center;margin:0 0 16px}
+.na-anim-btn{display:inline-flex;align-items:center;gap:10px;padding:5px 18px 5px 6px;border-radius:999px;background:linear-gradient(90deg,#1d6fe0,#38bdf8);border:1px solid #bae6fd;color:#fff!important;text-decoration:none;text-align:left;line-height:1.2;box-shadow:0 4px 14px rgba(56,189,248,.35)}
+.na-anim-btn strong{display:block;font-size:.82rem;color:#fff}
+.na-anim-btn small{display:block;font-size:.68rem;color:#fff}
+.na-anim-btn:hover,.na-anim-btn:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:2px}
+.na-anim-play{flex:0 0 34px;height:34px;border-radius:50%;background:#e0242f;border:2px solid #fff;position:relative;animation:naPulse 1.8s infinite}
+.na-anim-play::after{content:"";position:absolute;left:12px;top:8px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+@keyframes naPulse{0%{box-shadow:0 0 0 0 rgba(224,36,47,.6)}70%{box-shadow:0 0 0 9px rgba(224,36,47,0)}100%{box-shadow:0 0 0 0 rgba(224,36,47,0)}}
+@media (prefers-reduced-motion:reduce){.na-anim-play{animation:none}}
+</style>
 </head>
 <body>
 
@@ -4529,6 +4540,7 @@ html body .laptop-screen #screenViewCv li.na-cv-item{list-style:none;margin-left
 
                 <!-- VUE 3 : DÉTAILS & PROFIL -->
                 <div class="screen-mode-panel" id="screenViewDetails" role="tabpanel" aria-labelledby="screenNavDetails" tabindex="0" hidden>
+                                    <div class="na-anim-row"><a href="animation.html" class="na-anim-btn"><span class="na-anim-play" aria-hidden="true"></span><span><strong>Voir un projet en animation</strong><small>De la demande au lancement · 2 min 30</small></span></a></div>
                                     <div class="screen-grid-3">
                     <div class="screen-box">
                       <span class="screen-sub-badge" style="margin-bottom:3px;">DONNÉES & RÉFÉRENTIELS</span>
