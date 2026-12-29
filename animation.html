@@ -75,7 +75,7 @@ html.phone.rot #small{display:inline-block}
 <nav>
 <div class="timeline-row">
 <div class="chapters" id="chapters">
-<button data-t="0"><span>Direction</span></button><button data-t="7"><span>Chef de service</span></button><button data-t="13.5"><span>Manager</span></button><button data-t="20"><span>Moi</span></button><button data-t="31"><span>Équipes</span></button><button data-t="55"><span>Planning</span></button><button data-t="64"><span>Arbitrages</span></button><button data-t="73"><span>User stories</span></button><button data-t="84"><span>Feu vert</span></button><button data-t="93"><span>Copil</span></button><button data-t="102"><span>Doc</span></button><button data-t="110"><span>Intranet</span></button><button data-t="117"><span>Retours</span></button><button data-t="125"><span>Bilan</span></button><button data-t="138"><span>Succès</span></button>
+<button data-t="0"><span>Direction</span></button><button data-t="7"><span>Chef de service</span></button><button data-t="13.5"><span>Manager</span></button><button data-t="20"><span>Moi</span></button><button data-t="31"><span>Équipes</span></button><button data-t="55"><span>Planning</span></button><button data-t="64"><span>Arbitrages</span></button><button data-t="73"><span>User stories</span></button><button data-t="84"><span>Feu vert</span></button><button data-t="93"><span>Recette</span></button><button data-t="105"><span>Copil</span></button><button data-t="114"><span>Doc</span></button><button data-t="122"><span>Intranet</span></button><button data-t="129"><span>Retours</span></button><button data-t="137"><span>Bilan</span></button><button data-t="150"><span>Succès</span></button>
 </div>
 <button id="play">Pause</button>
 </div>
@@ -196,7 +196,7 @@ el('text',{x:40,y:55,fill:'#cfe6ff','font-size':32,'font-weight':700,'letter-spa
 el('text',{x:1370,y:55,'text-anchor':'end',fill:'#8fb8ee','font-size':20},ui,'Scénario illustratif');
 const capText=el('text',{x:800,y:838,'text-anchor':'middle',fill:'#fff','font-size':30},cap);
 
-const DUR=156;
+const DUR=168;
 const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
 const mix=(a,b,k)=>a+(b-a)*k;
 // [début du trajet, arrivée] pour les étages 2 à 4
@@ -216,7 +216,7 @@ const teams=[
  ['Marketing','#f29d38',430,165,'Idées du réseau','Remontée du réseau'],
  ['SI','#38b6ff',690,165,'Chef de projet SI','Chiffre la solution'],
  ['Actuariat','#ffd84d',945,165,'Business model, modélisation','Modélise le tarif'],
- ['Finance','#2fae8f',175,585,'Budget et rentabilité','Valide le budget'],
+ ['Sinistre','#2fae8f',175,585,'Gestion des sinistres','Prépare les sinistres'],
  ['Comptabilité','#9ad65a',430,585,'Flux financiers','Intègre les flux'],
  ['Éditique','#b07cf0',690,585,'Devis et contrats','Prépare les documents'],
  ['Juridique · Conformité','#e86aa6',945,585,'Règles à respecter','Sécurise l’offre']
@@ -342,8 +342,8 @@ function docCard(x,color,title,sub,items,t0){
     txt(r,x+75,42,s,21,'#fff','start');return {r,at:t0+i*.7}});
   return {rowsD};
 }
-const docTech=docCard(140,'#38b6ff','Doc. technique','pour les équipes métiers',['Architecture et flux','Règles de gestion du produit','Procédures pas à pas'],102.5);
-const docNet=docCard(900,'#2fae8f','Doc. réseau','pour les conseillers et gestionnaires',['Déployer le produit en agence','Paramétrer et installer','Tutoriel du conseiller'],105.5);
+const docTech=docCard(140,'#38b6ff','Doc. technique','pour les équipes métiers',['Architecture et flux','Paramétrer et installer','Procédures pas à pas'],102.5);
+const docNet=docCard(900,'#2fae8f','Doc. réseau','pour les conseillers et gestionnaires',['Déployer le produit en agence','Règles de gestion du produit','Tutoriel du conseiller'],105.5);
 
 // 13 · intranet
 const intra=layer();txt(intra,800,120,'À la Une de l’intranet',32,'#eaf6ff');
@@ -352,8 +352,14 @@ el('rect',{x:280,y:170,width:1040,height:56,rx:14,fill:'#123b78'},intra);
 ['#e8604c','#f29d38','#2fae8f'].forEach((c,i)=>el('circle',{cx:318+i*30,cy:198,r:8,fill:c},intra));
 el('rect',{x:640,y:184,width:520,height:28,rx:14,fill:'#04102a'},intra);
 const une=el('g',{},intra);
-card(une,320,265,960,150,'#e8604c','#e8604c');
-txt(une,800,312,'À LA UNE',22,'#ffd6cd');txt(une,800,368,'Nouvelle offre auto : disponible pour le réseau et le siège !',29);
+card(une,320,250,960,205,'#e8604c','#e8604c');
+txt(une,830,335,'À LA UNE',44,'#fff');txt(une,800,420,'Nouvelle offre auto : disponible pour le réseau et le siège !',29);
+const horn=el('g',{transform:'translate(615 320) rotate(-10) scale(1.15)'},une);
+el('path',{d:'M-28 10L-16 46Q-14 52 -7 50L-2 48Q3 45 1 40L-8 12Z',fill:'#14223f'},horn);
+el('path',{d:'M-42 -14H-20L30 -40V40L-20 14H-42Q-50 14 -50 6V-6Q-50 -14 -42 -14Z',fill:'#fff',stroke:'#14223f','stroke-width':4,'stroke-linejoin':'round'},horn);
+el('path',{d:'M-20 -14V14',stroke:'#14223f','stroke-width':4},horn);
+el('ellipse',{cx:30,cy:0,rx:11,ry:42,fill:'#ffd84d',stroke:'#14223f','stroke-width':4},horn);
+const waves=el('path',{d:'M50 -26L68 -38M54 0H78M50 26L68 38',fill:'none',stroke:'#ffd84d','stroke-width':6,'stroke-linecap':'round'},horn);
 const audience=[
   ['Gestionnaire · Siège','#f29d38',480,650],
   ['Conseiller · Réseau','#2fae8f',800,650],
@@ -375,7 +381,18 @@ const fbCli=quote(840,'#f29d38','Les clients','« Produit clair et','démarches 
 
 // 15 · bilan direction
 const bilan=layer();txt(bilan,800,150,'Le bilan de la direction',34,'#eaf6ff');
-person2(bilan,280,430,'#e8604c','Direction');
+const compass=el('g',{transform:'translate(280 400)'},bilan), face=el('g',{transform:'scale(1 .78)'},compass);
+el('circle',{cy:26,r:158,fill:'url(#gold2)',filter:'url(#soft)'},face);
+el('circle',{r:158,fill:'url(#gold)'},face);
+el('circle',{r:134,fill:'#0b2b66',stroke:'#fff2a8','stroke-width':3},face);
+for(let a=0;a<360;a+=15)el('path',{d:`M0 -128V${a%90?-118:-108}`,stroke:'#8fe4ff','stroke-width':a%45?2:4,transform:`rotate(${a})`},face);
+el('path',{d:'M0 -70L14 -14L70 0L14 14L0 70L-14 14L-70 0L-14 -14Z',fill:'#2374b8',opacity:.7,transform:'rotate(45)'},face);
+[['N',0,-78],['E',88,12],['S',0,100],['O',-88,12]].forEach(([l,x,y])=>txt(face,x,y,l,32,'#fff'));
+const needle=el('g',{},face);
+el('path',{d:'M0 -112L17 0H-17Z',fill:'#e8604c'},needle);
+el('path',{d:'M0 112L17 0H-17Z',fill:'#dbeafe'},needle);
+el('circle',{r:13,fill:'url(#gold)',stroke:'#7a4f08','stroke-width':2},face);
+txt(bilan,280,590,'Direction : le cap est tenu',24,'#ffd84d');
 const bRows=[
   ['Produit conforme à la demande exprimée',125],
   ['Échéance de septembre respectée',128],
@@ -397,8 +414,7 @@ el('path',{d:`M300 ${base}H1180`,stroke:'#7fb4f0','stroke-width':2},win);
 const salesBars=sales.map((v,i)=>{const g=el('g',{},win);
   el('rect',{x:340+i*150,y:base-v,width:100,height:v,rx:10,fill:i>3?'#5dffb0':'#2fae8f',opacity:.85},g);
   txt(g,390+i*150,base+36,'M'+(i+1),20,'#8fb8ee');return {g,i}});
-const kpi=el('g',{},win);card(kpi,1180,430,340,180,'#ffc45c','#3a2c00');
-txt(kpi,1350,520,'+60 %',60,'#ffd84d');txt(kpi,1350,570,'de ventes en 6 mois',23,'#ffe9b0');
+const kpi=el('g',{},win);
 const laureat=el('g',{filter:'url(#glow)'},win);
 (()=>{const cx=1350,cy=345,rx=78,ry=52,N=13;
  const pt=(side,th)=>[cx+side*rx*Math.sin(th),cy+ry*Math.cos(th)];
@@ -423,13 +439,13 @@ const laureat=el('g',{filter:'url(#glow)'},win);
 const curve=el('path',{d:`M340 ${base-sales[0]}L${sales.map((v,i)=>`${340+i*150+50} ${base-v}`).slice(1).join('L')}`,fill:'none',stroke:'#ffd84d','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#glow)'},win);
 const arrow=el('path',{d:`M-26 26L0 0M-14 2L0 0L-2 14`,fill:'none',stroke:'#ffd84d','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#glow)',transform:'translate(0 0)'},win);
 
-const CAPS=[[31,'5. Je présente la demande à tous les managers concernés.'],[39,'6. Chaque manager détache un collaborateur : l’équipe projet se forme.'],[47,'7. Chaque équipe précise ce qu’elle prend en charge.'],[55,'8. Le planning est construit à rebours de l’échéance.'],[64,'9. Ateliers : on compare, puis on décide.'],[73,'10. Les idées deviennent des user stories classées.'],[84,'Du besoin flou au projet lancé.'],
- [93,'11. Copil : sponsor, direction et chefs de projet valident le go production.'],
- [101,'12. Doc technique pour les métiers, doc réseau pour les conseillers.'],
- [109,'13. Le lancement est à la Une de l’intranet : réseau et siège sont informés.'],
- [116,'14. Le réseau et les clients saluent un produit simple et clair.'],
- [124,'15. La direction est satisfaite : produit livré dans les délais.'],
- [138,'Six mois plus tard : +60 % de ventes. Projet réussi !']];
+const CAPS=[[31,'5. Je présente la demande à tous les managers concernés.'],[39,'6. Chaque manager détache un collaborateur : l’équipe projet se forme.'],[47,'7. Chaque équipe précise ce qu’elle prend en charge.'],[55,'8. Le planning est construit à rebours de l’échéance.'],[64,'9. Ateliers : on compare, puis on décide.'],[73,'10. Les idées deviennent des user stories classées.'],[84,'Du besoin à cadrer au projet lancé.'],
+ [93,'12. Copil : sponsor, direction et chefs de projet valident le go production.'],
+ [101,'13. Doc technique pour les métiers, doc réseau pour les conseillers.'],
+ [109,'14. Le lancement est à la Une de l’intranet : réseau et siège sont informés.'],
+ [116,'15. Le réseau et les clients saluent un produit simple et clair.'],
+ [124,'16. La direction est satisfaite : produit livré dans les délais.'],
+ [138,'Six mois plus tard, les ventes décollent : projet réussi !']];
 function suite(t){
   const first=1-ease((t-30.5)/.8);[cam,panel].forEach(e=>show(e,first));
   show(team,span(t,31,55));show(side,span(t,31,55));show(plan,span(t,55,64));show(deci,span(t,64,73));show(back,span(t,73,84));show(go,ease((t-84)/.7));
@@ -457,6 +473,8 @@ function suite(t){
   audience.forEach((a,i)=>show(a,ease((t-111.5-i*.4)/.5)));
   show(fb,span(t,116,124));show(fbNet,ease((t-117)/.6));show(fbCli,ease((t-119.5)/.6));
   show(bilan,span(t,124,138));
+  const dt=Math.max(0,t-124.3);needle.setAttribute('transform',`rotate(${150*Math.exp(-dt*.55)*Math.cos(dt*2.6)})`);
+  waves.setAttribute('opacity',.35+.65*Math.abs(Math.sin(t*4)));
   bRows.forEach(r=>show(r.g,ease((t-r.at)/.5)));show(dirSat,ease((t-133.5)/.6));
   show(win,ease((t-138)/.8));
   salesBars.forEach(s=>{const k=ease((t-139-s.i*.6)/.6);s.g.setAttribute('opacity',k);s.g.setAttribute('transform',`translate(0 ${(1-k)*80})`)});
@@ -468,7 +486,7 @@ function suite(t){
   arrow.setAttribute('transform',`translate(${tipX} ${tipY}) rotate(${-23*ck})`);
   const c=CAPS.filter(c=>t>=c[0]).pop();if(c)capText.textContent=c[1];
 }
-function render(t){
+function renderBase(t){
   let level=0;moves.forEach(([a,b])=>level+=ease((t-a)/(b-a)));
   const out=ease((t-27)/2.5);
   cabin.setAttribute('transform',`translate(${SX} ${CY+200-(3-level)*GAP})`);
@@ -486,12 +504,34 @@ function render(t){
   leds.forEach((e,n)=>e.setAttribute('opacity',.3+.7*Math.abs(Math.sin(t*2+n))));
   bars.forEach(o=>{const h=25+45*Math.abs(Math.sin(t*.8+o.n*.9));o.g.setAttribute('points',[[o.x,o.z],[o.x+8,o.z],[o.x+8,o.z+h],[o.x,o.z+h]].map(([u,v])=>P(u,0,v-(o.z%1))).join(' '))});
   rows.forEach(r=>{const v=ease((t-r.at)/.8);r.clear.setAttribute('opacity',v);r.draft.setAttribute('opacity',1-v)});
-  capText.textContent= t<6?'1. La Direction exprime un besoin, encore flou.'
+  capText.textContent= t<6?'1. La Direction exprime un besoin, encore à cadrer.'
     :t<12.5?'2. Le chef de service fixe la priorité et l\'échéance.'
     :t<19?'3. Le manager désigne le pilote.'
     :t<27?'4. Je pose les questions qui lancent le cadrage.'
     :'La demande est claire : chacun sait ce qu\'il a apporté.';
   suite(t);
+}
+// ===== Développement et recette (de 93 à 105 s) =====
+const dev=layer();txt(dev,800,140,'Développement et recette',34,'#eaf6ff');
+card(dev,90,185,650,530,'#38b6ff');txt(dev,415,240,'Développement · SI',28,'#8ff0ff');
+const devRows=['Tarificateur','Parcours de souscription','Devis et contrats','Flux comptables'].map((s,i)=>{const y=290+i*100;
+  txt(dev,135,y,s,23,'#fff','start');el('rect',{x:135,y:y+18,width:560,height:22,rx:11,fill:'#04102a'},dev);
+  return el('rect',{x:135,y:y+18,width:0,height:22,rx:11,fill:'#38b6ff'},dev)});
+card(dev,860,185,650,530,'#b07cf0');txt(dev,1185,240,'Recette · je teste et je suis les anomalies',26,'#8ff0ff');
+const tests=['Calcul du tarif','Signature en ligne','Édition du contrat','Écritures comptables'].map((s,i)=>{const g=el('g',{},dev),y=275+i*100;
+  card(g,895,y,580,72,'#7fb4f0','#0b2b66');txt(g,925,y+45,s,23,'#fff','start');
+  const r=el('rect',{x:1255,y:y+16,width:195,height:40,rx:20},g), l=txt(g,1355,y+43,'',20);return {g,r,l,bug:i==1||i==3,at:97+i*.8}});
+const devOk=el('g',{},dev);card(devOk,575,735,450,44,'#5dffb0','#0d5a45');txt(devOk,800,766,'✓ RECETTE VALIDÉE',26);
+function render(real){
+  renderBase(real<93?real:real<105?93:real-12);
+  dust.forEach(d=>d.e.setAttribute('cy',((d.y-real*d.v)%760+760)%760+90));
+  show(dev,span(real,93,105));
+  devRows.forEach((r,i)=>r.setAttribute('width',560*ease((real-93.6-i*.6)/2)));
+  tests.forEach(o=>{show(o.g,ease((real-o.at+.6)/.5));
+    const st=real<o.at+.5?['En test','#2b5a9e']:o.bug&&real<o.at+2.6?['Anomalie','#c8382c']:o.bug&&real<o.at+3.4?['Corrigé','#b7791f']:['✓ OK','#0d7a5a'];
+    o.r.setAttribute('fill',st[1]);o.l.textContent=st[0]});
+  show(devOk,ease((real-103)/.5));
+  if(real>=93&&real<105)capText.textContent='11. Développement puis recette : on teste, on corrige, on valide.';
 }
 const play=document.getElementById('play');
 const chapBtns=[...document.querySelectorAll('[data-t]')];
